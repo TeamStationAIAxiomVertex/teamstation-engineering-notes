@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "calibration_set_id": "teamstation.gauntlet.contract-cases",
+  "calibration_set_version": "1.0.0",
+  "evaluator_id": "teamstation.mco.gauntlet",
+  "evaluator_version": "1.0.0",
+  "adapter_version": "1.0.0",
+  "hard_gate_precedence": true,
+  "cases": [
+    {
+      "id": "all-gates-and-threshold-pass",
+      "condition": "All hard gates, checks, grounding, provenance, and learning constraints pass and aggregate is at least 0.85.",
+      "expected_status": "pass"
+    },
+    {
+      "id": "soft-score-below-threshold",
+      "condition": "Contract is valid, no terminal blocker exists, repair budget remains, and aggregate is below 0.85.",
+      "expected_status": "repair"
+    },
+    {
+      "id": "hard-gate-failure",
+      "condition": "Any hard gate fails.",
+      "expected_status": "repair_or_blocked"
+    },
+    {
+      "id": "evaluator-identity-mismatch",
+      "condition": "Evaluator, adapter, or calibration identity differs from the pinned configuration.",
+      "expected_status": "blocked"
+    },
+    {
+      "id": "repair-budget-exhausted",
+      "condition": "A gate still fails after two repairs under the same baseline and hypothesis.",
+      "expected_status": "blocked"
+    }
+  ]
+}

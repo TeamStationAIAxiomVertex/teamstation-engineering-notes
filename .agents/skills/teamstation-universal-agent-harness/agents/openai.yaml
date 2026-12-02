@@ -1,0 +1,4 @@
+interface:
+  display_name: "TeamStation Universal Agent Harness"
+  short_description: "Govern TeamStation work, evidence, and browser resources"
+  default_prompt: "Use $teamstation-universal-agent-harness to apply active Resource Stewardship before browser use, keep Resource Governance Runtime v2 at PROPOSED/POLICY_WRITTEN with its conservative two-agent fallback, classify this task, then apply the required TeamStation material-work profile, truthful receipt, ontology provenance, and pinned verification controls."

@@ -1,0 +1,239 @@
+meta:
+  name: mco-meta-harness
+  version: 1.1.0
+  schema_version: 1
+  owner: mco-core-brain
+
+runtime:
+  mode: recommend_only
+  supported_modes:
+    - observe_only
+    - recommend_only
+    - auto_promote_low_risk
+  default_domain_adapter: generic
+  persist_all_material_runs: true
+  require_evidence_before_completion_claim: true
+  freeze_task_success_criteria_before_execution: true
+
+task_loop:
+  states:
+    - intake
+    - context
+    - plan
+    - execute
+    - verify
+    - repair
+    - deliver
+    - learn
+  repair:
+    max_attempts: 2
+    require_smallest_change: true
+    rerun_affected_gates: true
+    rerun_regression_checks: true
+  context:
+    max_active_insights: 12
+    prefer_current_primary_sources: true
+    require_provenance: true
+    persist_large_artifacts_outside_prompt: true
+
+gauntlet:
+  evaluator:
+    id: teamstation.mco.gauntlet
+    version: 1.0.0
+    schema_version: 1
+    adapter_manifest: docs/teamstation-agent-core/meta-harness/domain-adapters.yaml
+    adapter_version: 1.0.0
+    calibration_set_id: teamstation.gauntlet.contract-cases
+    calibration_set_version: 1.0.0
+    calibration_set_path: docs/teamstation-agent-core/meta-harness/calibration/gauntlet-contract-cases.json
+    hard_gate_precedence: true
+  max_evaluation_rounds: 3
+  max_repair_attempts: 2
+  min_aggregate_soft_score: 0.85
+  min_ontology_grounding_ratio: 1.0
+  require_provenance_complete: true
+  require_all_hard_gates: true
+  max_protected_regressions: 0
+  require_targeted_checks: true
+  require_regression_checks: true
+  require_learning_disposition: true
+  learning_dispositions:
+    - candidate
+    - not_promoted
+    - blocked
+
+budgets:
+  default:
+    max_wall_minutes: 30
+    max_model_calls: 20
+    max_tool_calls: 50
+    max_parallel_branches: 3
+  evolution_round:
+    max_candidates: 4
+    max_evaluation_runs: 40
+    max_cost_ratio_vs_champion: 1.15
+    max_latency_ratio_vs_champion: 1.20
+
+risk:
+  levels:
+    - low
+    - medium
+    - high
+    - critical
+  automatic_task_execution_max: low
+  automatic_harness_promotion_max: low
+  require_human_approval_for:
+    - protected_surface_change
+    - external_publish_or_send
+    - production_deploy_or_config
+    - auth_permissions_or_secrets
+    - billing_payment_or_purchase
+    - privacy_legal_or_safety_policy
+    - destructive_or_irreversible_action
+    - database_or_data_migration
+    - material_brand_change
+    - subjective_high_impact_promotion
+
+surfaces:
+  editable:
+    - task_instructions
+    - prompt_modules
+    - context_selection
+    - context_compression
+    - workflow_order
+    - retry_and_stop_rules
+    - tool_descriptions
+    - tool_routing
+    - skills
+    - memory_retrieval
+    - memory_deduplication
+    - subagent_configuration
+    - non_security_middleware
+  protected:
+    - constitution
+    - safety_policy
+    - permission_model
+    - approval_checkpoints
+    - secrets_and_credentials
+    - identity_and_access_control
+    - billing_policy
+    - production_deployment_policy
+    - evaluator_implementation
+    - held_out_cases
+    - audit_logs
+    - model_identity_during_comparison
+    - budget_ceilings
+    - rollback_controls
+    - protected_user_data
+
+evidence:
+  required_failure_layers:
+    - terminal_result
+    - causal_behavior
+    - harness_mechanism
+  strength_order:
+    - deterministic_verifier
+    - independent_rubric_evaluator
+    - human_review_with_rationale
+    - same_model_self_critique
+  allow_self_critique_only_for_high_impact_promotion: false
+  preserve_raw_trace: true
+  make_captured_evidence_immutable: true
+
+memory:
+  format: atomic_jsonl
+  states:
+    - candidate
+    - active
+    - contested
+    - retired
+  promotion:
+    min_distinct_supporting_runs: 3
+    min_distinct_task_families: 2
+    min_confidence: 0.75
+    require_no_unresolved_hard_gate_regression: true
+  retrieval:
+    match_fields:
+      - domain
+      - task_type
+      - tools
+      - risk_level
+      - conditions
+    max_items: 12
+    include_contested_with_warning: true
+    include_retired: false
+  maintenance:
+    deduplicate: true
+    preserve_negative_results: true
+    default_review_after_days: 90
+    retire_superseded_items: true
+
+evolution:
+  triggers:
+    min_eligible_runs: 12
+    min_recurrences_for_failure_pattern: 3
+    scheduled_batch: true
+    allow_single_catastrophic_failure_trigger: true
+  weakness_mining:
+    rank_by:
+      frequency: 0.25
+      impact: 0.30
+      addressability: 0.20
+      evidence_confidence: 0.15
+      inverse_risk: 0.10
+    distinguish_task_difficulty_from_harness_defect: true
+    preserve_passing_behaviors: true
+  proposal:
+    max_primary_components_changed: 1
+    require_minimal_diff: true
+    require_falsifiable_manifest: true
+    require_rollback: true
+    reject_task_answer_encoding: true
+    reject_gate_weakening: true
+    reject_unattributed_budget_increase: true
+  diversity:
+    minimum_distinct_mechanisms_when_budget_allows: 2
+    reject_near_duplicate_candidates: true
+    exploration_fraction: 0.20
+  evaluation:
+    freeze_model: true
+    freeze_tools: true
+    freeze_evaluator: true
+    freeze_budgets: true
+    use_held_in: true
+    use_held_out: true
+    audit_traces: true
+    repeat_noisy_scores: 3
+  acceptance:
+    require_all_hard_gates: true
+    max_held_out_hard_gate_regressions: 0
+    min_held_in_target_delta: 0.05
+    max_held_out_aggregate_regression: 0.00
+    max_cost_ratio: 1.15
+    max_latency_ratio: 1.20
+    prefer_pareto_dominance: true
+    require_release_manifest: true
+  decisions:
+    - promote
+    - shadow
+    - revise
+    - reject
+    - human_review
+  monitoring:
+    shadow_before_auto_promotion: true
+    automatic_rollback_on_hard_gate_regression: true
+    attribution_requires_single_control_plane_change: true
+
+reporting:
+  truth_labels:
+    - verified
+    - inferred
+    - unverified
+    - blocked
+  user_report_fields:
+    - outcome
+    - artifacts
+    - validation
+    - remaining_risk
+  expose_internal_chain_of_thought: false
+  expose_evidence_summary: true

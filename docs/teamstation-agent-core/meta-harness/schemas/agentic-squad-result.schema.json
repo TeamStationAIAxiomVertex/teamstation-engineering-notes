@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://teamstation.dev/schemas/agentic-squad-result.schema.json",
+  "title": "TeamStation Agentic Squad Work Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "squad_id",
+    "work_unit_id",
+    "role",
+    "status",
+    "result",
+    "model_route",
+    "evidence",
+    "validation",
+    "uncertainties",
+    "changes",
+    "blockers",
+    "resource_usage",
+    "authority_compliance",
+    "data_boundary",
+    "recommended_next_action"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "squad_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "work_unit_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "role": {
+      "type": "string",
+      "enum": ["controller", "specialist", "verifier"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "blocked", "failed"]
+    },
+    "result": {"type": "string", "minLength": 1, "maxLength": 10000},
+    "model_route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tier", "reasoning", "job_focus"],
+      "properties": {
+        "tier": {
+          "type": "string",
+          "enum": ["economy", "standard", "deep", "frontier"]
+        },
+        "reasoning": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "xhigh", "ultra"]
+        },
+        "job_focus": {"type": "string", "minLength": 1},
+        "backend": {
+          "type": "string",
+          "enum": ["codex", "local_qwen"]
+        },
+        "model_identity": {"type": ["string", "null"]}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"tier": {"const": "frontier"}},
+            "required": ["tier"]
+          },
+          "then": {
+            "properties": {
+              "backend": {"const": "codex"},
+              "reasoning": {"enum": ["high", "xhigh", "ultra"]}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"backend": {"const": "local_qwen"}},
+            "required": ["backend"]
+          },
+          "then": {
+            "required": ["model_identity"],
+            "properties": {
+              "tier": {"enum": ["economy", "standard"]},
+              "reasoning": {"enum": ["low", "medium"]},
+              "model_identity": {
+                "const": "mlx-community/Qwen3-Coder-30B-A3B-Instruct-4bit@6e302ea604ad9ab206367e2c501d1571023e7b6d"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_system",
+          "source_id",
+          "source_path",
+          "ontology_entity_ids",
+          "sensitivity",
+          "content_form",
+          "supports"
+        ],
+        "properties": {
+          "source_system": {
+            "type": "string",
+            "enum": ["github", "google_drive", "web", "business_activity", "local"]
+          },
+          "source_id": {"type": "string", "minLength": 1},
+          "source_path": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "ontology_entity_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "sensitivity": {
+            "type": "string",
+            "enum": ["public", "internal", "restricted"]
+          },
+          "content_form": {
+            "type": "string",
+            "enum": ["short_excerpt", "approved_aggregate", "governed_summary", "stable_locator"]
+          },
+          "supports": {"type": "string", "minLength": 1, "maxLength": 2000},
+          "sha256": {
+            "type": ["string", "null"],
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check", "status", "evidence"],
+        "properties": {
+          "check": {"type": "string", "minLength": 1},
+          "status": {
+            "type": "string",
+            "enum": ["passed", "failed", "not_run"]
+          },
+          "evidence": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "changes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "detail"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["approval", "authority", "missing_source", "privacy", "capability", "system"]
+          },
+          "detail": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "resource_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wall_seconds", "output_tokens", "tool_calls", "repair_attempts"],
+      "properties": {
+        "wall_seconds": {"type": "number", "minimum": 0},
+        "output_tokens": {"type": "integer", "minimum": 0},
+        "tool_calls": {"type": "integer", "minimum": 0},
+        "repair_attempts": {"type": "integer", "minimum": 0, "maximum": 2}
+      }
+    },
+    "authority_compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["within_scope", "external_side_effects", "forbidden_action_attempted"],
+      "properties": {
+        "within_scope": {"const": true},
+        "external_side_effects": {"const": false},
+        "forbidden_action_attempted": {"const": false}
+      }
+    },
+    "data_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contains_raw_protected_data", "redactions_applied"],
+      "properties": {
+        "contains_raw_protected_data": {"const": false},
+        "redactions_applied": {"type": "integer", "minimum": 0}
+      }
+    },
+    "independence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verification_type", "retrieval_mode", "inherited_producer_evidence_bundle"],
+      "properties": {
+        "verification_type": {
+          "type": "string",
+          "enum": ["independent_verification", "second_pass_verification"]
+        },
+        "retrieval_mode": {
+          "type": "string",
+          "enum": ["independent", "fresh_same_agent"]
+        },
+        "inherited_producer_evidence_bundle": {"type": "boolean"}
+      }
+    },
+    "recommended_next_action": {"type": ["string", "null"]}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"status": {"const": "completed"}},
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "blockers": {"maxItems": 0},
+          "validation": {
+            "not": {
+              "contains": {
+                "type": "object",
+                "properties": {"status": {"enum": ["failed", "not_run"]}},
+                "required": ["status"]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"status": {"const": "blocked"}},
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {"blockers": {"minItems": 1}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"role": {"const": "verifier"}},
+        "required": ["role"]
+      },
+      "then": {
+        "required": ["independence"],
+        "properties": {
+          "model_route": {
+            "properties": {
+              "tier": {"const": "frontier"},
+              "reasoning": {"enum": ["high", "xhigh", "ultra"]},
+              "backend": {"const": "codex"}
+            }
+          },
+          "independence": {
+            "properties": {
+              "verification_type": {"const": "independent_verification"},
+              "retrieval_mode": {"const": "independent"},
+              "inherited_producer_evidence_bundle": {"const": false}
+            }
+          }
+        }
+      }
+    }
+  ]
+}

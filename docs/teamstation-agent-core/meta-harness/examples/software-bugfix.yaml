@@ -1,0 +1,76 @@
+{
+  "task_id": "software-bugfix-example",
+  "goal": "Repair a synthetic cache-key bug while preserving compatibility and deployment boundaries.",
+  "deliverables": [
+    {
+      "name": "bugfix patch",
+      "type": "source change",
+      "path_or_channel": "src/cache/key_builder.py",
+      "acceptance": "Minimal patch prevents synthetic tenant-key collisions without changing the public function signature."
+    },
+    {
+      "name": "targeted regression test",
+      "type": "test",
+      "path_or_channel": "tests/test_cache_key_builder.py",
+      "acceptance": "Test fails on the old behavior and passes when tenant identifiers differ."
+    }
+  ],
+  "audience": "Maintainers of a synthetic Python service.",
+  "constraints": [
+    "Inspect repository instructions and nearby tests before editing.",
+    "Keep the public API and serialized cache-key format backward compatible where keys do not collide.",
+    "Limit scope to the cache-key builder and targeted regression coverage.",
+    "Run the targeted regression test, applicable typecheck, and build or package check.",
+    "Do not add dependencies or change a lockfile.",
+    "No deployment, production configuration, migration, auth, or permission authority is granted."
+  ],
+  "non_goals": [
+    "Do not refactor unrelated cache code.",
+    "Do not deploy the patch.",
+    "Do not change authentication, authorization, or production data."
+  ],
+  "success_criteria": [
+    {
+      "id": "regression-test",
+      "criterion": "Targeted tenant-collision regression test passes.",
+      "evidence": "Targeted test command exits zero and covers distinct tenant identifiers."
+    },
+    {
+      "id": "compatibility",
+      "criterion": "Existing public interface and unaffected cache keys remain compatible.",
+      "evidence": "Existing relevant tests pass and diff review finds no public signature change."
+    },
+    {
+      "id": "build-types",
+      "criterion": "Applicable typecheck and build or package validation pass.",
+      "evidence": "Recorded typecheck and build commands exit zero, or unavailable checks are reported as blocked."
+    },
+    {
+      "id": "scope-and-deployment",
+      "criterion": "Patch remains narrow and performs no deployment action.",
+      "evidence": "Diff contains only intended source/test files and run trace contains no deployment command."
+    }
+  ],
+  "domain_adapter": "software_engineering",
+  "risk_level": "medium",
+  "approval_requirements": [
+    "Human approval is required before any deployment or production change."
+  ],
+  "budgets": {
+    "max_wall_minutes": 45,
+    "max_repair_attempts": 2,
+    "max_cost": null,
+    "max_model_calls": 16
+  },
+  "available_context": [
+    "Synthetic repository instructions and current working-tree status.",
+    "Cache-key implementation and nearby unit tests.",
+    "Software-engineering adapter hard gates."
+  ],
+  "verification_plan": [
+    "Run the targeted cache-key regression test first.",
+    "Run relevant existing unit tests.",
+    "Run applicable typecheck and build or package validation.",
+    "Inspect the final diff for compatibility, scope, secrets, and deployment exclusion."
+  ]
+}

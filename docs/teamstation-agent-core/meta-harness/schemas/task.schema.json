@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mco.local/schemas/task.schema.json",
+  "title": "MCO Task Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "goal",
+    "deliverables",
+    "audience",
+    "constraints",
+    "non_goals",
+    "success_criteria",
+    "domain_adapter",
+    "risk_level",
+    "approval_requirements",
+    "budgets",
+    "available_context",
+    "verification_plan"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$" },
+    "goal": { "type": "string", "minLength": 1 },
+    "deliverables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type", "acceptance"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "minLength": 1 },
+          "path_or_channel": { "type": ["string", "null"] },
+          "acceptance": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "audience": { "type": "string", "minLength": 1 },
+    "constraints": { "type": "array", "items": { "type": "string" } },
+    "non_goals": { "type": "array", "items": { "type": "string" } },
+    "success_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "criterion", "evidence"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "criterion": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "domain_adapter": { "enum": ["generic", "marketing", "software_engineering"] },
+    "risk_level": { "enum": ["low", "medium", "high", "critical"] },
+    "approval_requirements": { "type": "array", "items": { "type": "string" } },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_wall_minutes", "max_repair_attempts"],
+      "properties": {
+        "max_wall_minutes": { "type": "integer", "minimum": 1 },
+        "max_repair_attempts": { "type": "integer", "minimum": 0 },
+        "max_cost": { "type": ["number", "null"], "minimum": 0 },
+        "max_model_calls": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "available_context": { "type": "array", "items": { "type": "string" } },
+    "verification_plan": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "inferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "value", "basis"],
+        "properties": {
+          "field": { "type": "string" },
+          "value": {},
+          "basis": { "type": "string" }
+        }
+      }
+    }
+  }
+}
+

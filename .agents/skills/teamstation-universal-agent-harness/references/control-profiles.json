@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "manifest_id": "teamstation.agent_core.control_profiles",
+  "manifest_version": "1.2.0",
+  "default_when_uncertain": "material",
+  "independent_overlays": {
+    "resource_stewardship": {
+      "evaluation": "always",
+      "activation": "before visible browser, headless browser context, or task-owned preview use",
+      "not_applicable": "no governed browser or task-owned preview resource used",
+      "source": "teamstation://agent-core/resource-stewardship",
+      "policy_version": "1.0.0"
+    },
+    "resource_governance_runtime": {
+      "evaluation": "always",
+      "activation": "Stage-0 static policy context plus conservative fallback when persistent resources or delegation are used",
+      "status": "PROPOSED",
+      "rollout_stage": "POLICY_WRITTEN",
+      "runtime_enforced": false,
+      "extends": "teamstation.agent_core.resource_stewardship@1.0.0",
+      "source": "teamstation://resource-governance/runtime-lifecycle/v2",
+      "contract": "teamstation://resource-governance/runtime-lifecycle/v2/contract",
+      "receipt_schema": "teamstation://resource-governance/runtime-lifecycle/v2/schema",
+      "mco_schema_required": false,
+      "gauntlet_runtime_gate_verified": false,
+      "fallback": {
+        "active_agents_including_controller": 2,
+        "nested_dispatch": 0,
+        "browser_custodians": 1,
+        "agent_owned_sidecar_tabs": 1,
+        "task_owned_previews": 1,
+        "verifier_mode": "sequential_replaces_released_specialist",
+        "final_reconciliation": "manual"
+      }
+    }
+  },
+  "materiality_flags": [
+    "system_behavior_changed",
+    "external_side_effect",
+    "protected_data_touched",
+    "public_api_changed",
+    "multiple_projects_affected",
+    "production_path_affected",
+    "policy_or_memory_changed",
+    "auth_permissions_secrets_billing",
+    "destructive_or_migration",
+    "high_impact_claim_or_decision"
+  ],
+  "profiles": {
+    "trivial": {
+      "when": "read-only or simple transform of user-supplied content; no factual interpretation; all materiality flags false",
+      "load": ["root_invariant_kernel"],
+      "terminal_receipt": false
+    },
+    "lightweight": {
+      "when": "read-only approved retrieval, explanation, or synthesis; all materiality flags false",
+      "load": ["root_invariant_kernel", "relevant_domain_source", "source_provenance"],
+      "terminal_receipt": false
+    },
+    "material": {
+      "when": "any materiality flag true or classification uncertain",
+      "load": [
+        "root_invariant_kernel",
+        ".agents/skills/teamstation-universal-agent-harness/SKILL.md",
+        ".agents/skills/mco-meta-harness/SKILL.md",
+        "selected_domain_adapter",
+        "harness_receipt"
+      ],
+      "terminal_receipt": true
+    },
+    "material_system": {
+      "when": "material MCP, harness, skill, ontology, memory, workflow, runbook, prompt, Agent Core, or protected code-path change",
+      "load": [
+        "material",
+        ".agents/skills/teamstation-universal-agent-harness/references/harness-contract.md",
+        ".agents/skills/gauntlet-loop/SKILL.md",
+        "teamstation://ontology/contract",
+        "pinned_gauntlet_evaluator"
+      ],
+      "terminal_receipt": true,
+      "offline_default": "blocked",
+      "degraded_mode_maximum_status": "PARTIAL"
+    },
+    "high_risk": {
+      "when": "material production, security, privacy, protected-data, auth, public-API, scientific, or consequential decision work",
+      "load": ["material_system", "independent_verifier", "applicable_human_approval"],
+      "terminal_receipt": true,
+      "independence_required": true
+    }
+  },
+  "canonical_controls": {
+    "ice": "AC-ICE-1.1.0",
+    "mco": ".agents/skills/mco-meta-harness/SKILL.md",
+    "gauntlet": ".agents/skills/gauntlet-loop/SKILL.md",
+    "ontology": "teamstation://ontology/contract",
+    "agentic_squad": "teamstation://agent-core/agentic-squad",
+    "website_experience": "teamstation://agent-core/website-experience",
+    "resource_stewardship": "teamstation://agent-core/resource-stewardship",
+    "resource_governance_runtime": "teamstation://resource-governance/runtime-lifecycle/v2",
+    "swarm": "teamstation://agent-core/swarm-routing",
+    "swarm_compatibility_alias": "teamstation://agent-core/swarm-routing",
+    "receipt_schema": ".agents/skills/teamstation-universal-agent-harness/references/harness-receipt.schema.json"
+  }
+}

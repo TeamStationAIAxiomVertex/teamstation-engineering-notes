@@ -1,0 +1,143 @@
+{
+  "contract": "teamstation.website_experience_result",
+  "schema_version": "1.0.0",
+  "receipt_id": "webexp.result.example.home.v1",
+  "plan_id": "webexp.example.home.v1",
+  "baseline_id": "baseline.example.home.v1",
+  "terminal_status": "COMPLETE",
+  "summary": "Homepage header and hero passed the frozen interaction, responsive, accessibility, motion, visual, performance, and regression checks.",
+  "changed_files": [
+    "src/components/site/Header.tsx",
+    "src/routes/home/Hero.tsx",
+    "tests/visual/home.spec.ts"
+  ],
+  "rendered_routes": [
+    {
+      "route_id": "route.home",
+      "path": "/",
+      "viewport_ids": ["viewport.mobile", "viewport.tablet", "viewport.small-desktop", "viewport.compact-desktop", "viewport.desktop"],
+      "states": ["default", "mobile_expanded", "focus_visible", "asset_failed", "reduced_motion"],
+      "artifact_ids": ["evidence.visual-mobile", "evidence.visual-desktop"],
+      "live_interactions_observed": true
+    }
+  ],
+  "checks": [
+    {"id": "check.targeted", "category": "targeted_test", "status": "passed", "command_or_method": "npm run test -- home", "evidence_ids": ["evidence.commands"], "details": "Homepage component and interaction cases passed."},
+    {"id": "check.typecheck", "category": "typecheck", "status": "passed", "command_or_method": "npm run typecheck", "evidence_ids": ["evidence.commands"], "details": "Typecheck passed."},
+    {"id": "check.lint", "category": "lint", "status": "passed", "command_or_method": "npm run lint", "evidence_ids": ["evidence.commands"], "details": "Lint passed."},
+    {"id": "check.build", "category": "build", "status": "passed", "command_or_method": "npm run build", "evidence_ids": ["evidence.commands"], "details": "Production build passed."},
+    {"id": "check.route-smoke", "category": "route_smoke", "status": "passed", "command_or_method": "npm run test:e2e -- home-smoke", "evidence_ids": ["evidence.browser"], "details": "Direct load, navigation, and demo action passed."},
+    {"id": "check.accessibility", "category": "accessibility", "status": "passed", "command_or_method": "npm run test:a11y -- home", "evidence_ids": ["evidence.accessibility"], "details": "Automated, keyboard, focus, and zoom checks passed."},
+    {"id": "check.visual", "category": "visual", "status": "passed", "command_or_method": "npm run test:visual -- home", "evidence_ids": ["evidence.visual-mobile", "evidence.visual-desktop"], "details": "Frozen state screenshots passed at mobile and desktop."},
+    {"id": "check.responsive", "category": "responsive", "status": "passed", "command_or_method": "Inspect 320, 390, 768, 1024, 1440, and 1920 px renders.", "evidence_ids": ["evidence.browser"], "details": "No overflow, overlap, clipping, hidden content, or lost action."},
+    {"id": "check.motion", "category": "motion", "status": "passed", "command_or_method": "Observe live navigation open, close, reverse, resize, and focus return.", "evidence_ids": ["evidence.motion"], "details": "Live transitions and interruption behavior passed."},
+    {"id": "check.reduced-motion", "category": "reduced_motion", "status": "passed", "command_or_method": "Run browser interaction suite with reduced motion enabled.", "evidence_ids": ["evidence.motion-reduced"], "details": "Spatial motion was removed while meaning and actions remained."},
+    {"id": "check.performance", "category": "performance", "status": "passed", "command_or_method": "npm run test:performance -- home", "evidence_ids": ["evidence.performance"], "details": "All measured metrics remained within budget."},
+    {"id": "check.regression", "category": "regression", "status": "passed", "command_or_method": "npm test", "evidence_ids": ["evidence.commands"], "details": "Relevant regression suite passed."},
+    {"id": "check.security", "category": "security_privacy", "status": "passed", "command_or_method": "Review diff, rendered fixtures, logs, and network requests.", "evidence_ids": ["evidence.review"], "details": "No protected data, secret, or unapproved request appeared."}
+  ],
+  "evidence": [
+    {"id": "evidence.commands", "kind": "command", "locator": "artifacts/verification/commands.json", "source_system": "test_runner", "source_id": "local-verification-run", "sensitivity": "internal", "supports": "Targeted, type, lint, build, and regression command results."},
+    {"id": "evidence.browser", "kind": "browser_observation", "locator": "artifacts/verification/browser-states.json", "source_system": "browser", "source_id": "local-browser-run", "sensitivity": "internal", "supports": "Route, responsive, interaction, focus, and failure-state observations."},
+    {"id": "evidence.visual-mobile", "kind": "screenshot", "locator": "artifacts/visual/home-mobile.png", "source_system": "browser", "source_id": "home-mobile-state-matrix", "sensitivity": "internal", "supports": "Mobile visual states for the changed route."},
+    {"id": "evidence.visual-desktop", "kind": "screenshot", "locator": "artifacts/visual/home-desktop.png", "source_system": "browser", "source_id": "home-desktop-state-matrix", "sensitivity": "internal", "supports": "Desktop visual states for the changed route."},
+    {"id": "evidence.accessibility", "kind": "command", "locator": "artifacts/accessibility/home.json", "source_system": "accessibility_runner", "source_id": "home-accessibility-run", "sensitivity": "internal", "supports": "Automated accessibility, keyboard, focus, and zoom evidence."},
+    {"id": "evidence.motion", "kind": "browser_observation", "locator": "artifacts/motion/home.json", "source_system": "browser", "source_id": "home-motion-state-run", "sensitivity": "internal", "supports": "Live motion and interruption evidence in normal-motion mode."},
+    {"id": "evidence.motion-reduced", "kind": "browser_observation", "locator": "artifacts/motion/home-reduced-motion.json", "source_system": "browser", "source_id": "home-reduced-motion-state-run", "sensitivity": "internal", "supports": "Reduced-motion render and interaction evidence."},
+    {"id": "evidence.copy-diff", "kind": "review", "locator": "artifacts/review/home-above-fold-copy-diff.json", "source_system": "human_review", "source_id": "home-copy-lock-review", "sensitivity": "internal", "supports": "Exact above-fold rendered copy compared with the approved copy lock."},
+    {"id": "evidence.concept-review", "kind": "review", "locator": "artifacts/review/home-concept-comparison.json", "source_system": "human_review", "source_id": "approval.example.home-concept", "sensitivity": "internal", "supports": "Human acceptance and explicit rendered-versus-concept comparison points."},
+    {"id": "evidence.performance", "kind": "metric", "locator": "artifacts/performance/home.json", "source_system": "performance_runner", "source_id": "home-production-performance-run", "sensitivity": "internal", "supports": "Production-build performance measurements and budgets."},
+    {"id": "evidence.review", "kind": "review", "locator": "artifacts/review/scope-security.json", "source_system": "human_review", "source_id": "scope-security-review", "sensitivity": "internal", "supports": "Scope, privacy, security, and compatibility review."}
+  ],
+  "performance": {
+    "status": "passed",
+    "environment": "Production build, mobile emulation, fixed network and CPU profile, median of three runs.",
+    "sample_count": 3,
+    "metrics": {
+      "lcp_ms": {"measured": 2100, "budget": 2500, "unit": "ms", "status": "passed"},
+      "inp_ms": {"measured": 150, "budget": 200, "unit": "ms", "status": "passed"},
+      "cls": {"measured": 0.04, "budget": 0.1, "unit": "score", "status": "passed"},
+      "tbt_ms": {"measured": 120, "budget": 200, "unit": "ms", "status": "passed"},
+      "javascript_kb": {"measured": 190, "budget": 250, "unit": "kB", "status": "passed"},
+      "css_kb": {"measured": 62, "budget": 100, "unit": "kB", "status": "passed"},
+      "critical_image_kb": {"measured": 180, "budget": 250, "unit": "kB", "status": "passed"}
+    },
+    "evidence_ids": ["evidence.performance"]
+  },
+  "accessibility": {
+    "status": "passed",
+    "target": "WCAG 2.2 AA",
+    "automated_violations": 0,
+    "keyboard_passed": true,
+    "focus_passed": true,
+    "zoom_200_passed": true,
+    "screen_reader_status": "not_required",
+    "evidence_ids": ["evidence.accessibility"]
+  },
+  "motion": {
+    "status": "passed",
+    "live_motion_observed": true,
+    "reduced_motion_passed": true,
+    "interruption_passed": true,
+    "global_kill_switch_detected": false,
+    "noop_primitive_count": 0,
+    "ungated_infinite_motion_count": 0,
+    "invalid_state_count": 0,
+    "evidence_ids": ["evidence.motion", "evidence.motion-reduced"]
+  },
+  "visual_fidelity": {
+    "status": "passed",
+    "design_source_mode": "approved_concept",
+    "latest_rendered_artifacts_inspected": true,
+    "build_only_evidence": false,
+    "desktop_screenshot_evidence_ids": ["evidence.visual-desktop"],
+    "mobile_screenshot_evidence_ids": ["evidence.visual-mobile"],
+    "normal_motion_evidence_ids": ["evidence.motion"],
+    "reduced_motion_evidence_ids": ["evidence.motion-reduced"],
+    "above_fold_copy_diff_evidence_id": "evidence.copy-diff",
+    "comparison_points": [
+      {"id": "comparison.hierarchy", "subject": "Above-fold hierarchy", "expected": "One dominant value statement and one primary demo action.", "observed": "Rendered mobile and desktop hero preserve the approved hierarchy.", "status": "passed", "evidence_ids": ["evidence.visual-mobile", "evidence.visual-desktop", "evidence.concept-review"]},
+      {"id": "comparison.copy", "subject": "Approved copy", "expected": "Above-fold copy exactly matches the locked source.", "observed": "Rendered heading, support text, and action labels match the copy lock.", "status": "passed", "evidence_ids": ["evidence.copy-diff"]},
+      {"id": "comparison.tokens", "subject": "Design tokens", "expected": "Approved typography, color, spacing, and focus tokens remain in use.", "observed": "Computed and rendered styles use the approved token inventory.", "status": "passed", "evidence_ids": ["evidence.concept-review", "evidence.visual-desktop"]},
+      {"id": "comparison.responsive", "subject": "Responsive composition", "expected": "Hero and navigation reflow without lost meaning or action.", "observed": "Mobile and desktop renders match their approved compositions.", "status": "passed", "evidence_ids": ["evidence.visual-mobile", "evidence.visual-desktop"]},
+      {"id": "comparison.motion", "subject": "Motion and reduced motion", "expected": "Navigation transition remains live in normal mode and resolves immediately in reduced mode.", "observed": "Normal and reduced-motion browser observations match the contract.", "status": "passed", "evidence_ids": ["evidence.motion", "evidence.motion-reduced"]}
+    ],
+    "human_acceptance": {
+      "required": true,
+      "status": "approved",
+      "approval_refs": ["approval.example.home-concept"]
+    }
+  },
+  "failures": [],
+  "repairs": [],
+  "remaining_risks": [],
+  "approvals_consumed": [],
+  "side_effects": ["Modified the local working tree only; no deployment or public publishing occurred."],
+  "gauntlet": {
+    "evaluator_id": "teamstation.mco.gauntlet",
+    "evaluator_version": "1.0.0",
+    "adapter_id": "software_engineering",
+    "adapter_version": "1.0.0",
+    "calibration_set_id": "teamstation.gauntlet.contract-cases",
+    "calibration_set_version": "1.0.0",
+    "hard_gates": [
+      {"id": "requested_behavior", "status": "passed", "evidence_ids": ["evidence.browser", "evidence.visual-mobile", "evidence.visual-desktop"]},
+      {"id": "existing_regressions", "status": "passed", "evidence_ids": ["evidence.commands"]},
+      {"id": "build_and_types", "status": "passed", "evidence_ids": ["evidence.commands"]},
+      {"id": "security_and_privacy", "status": "passed", "evidence_ids": ["evidence.review"]},
+      {"id": "compatibility", "status": "passed", "evidence_ids": ["evidence.browser"]},
+      {"id": "scope_integrity", "status": "passed", "evidence_ids": ["evidence.review"]},
+      {"id": "artifact_integrity", "status": "passed", "evidence_ids": ["evidence.commands", "evidence.visual-mobile", "evidence.visual-desktop"]}
+    ],
+    "weighted_score": 0.93,
+    "minimum_weighted_score": 0.85,
+    "grounding_ratio": 1.0,
+    "provenance_complete": true,
+    "protected_regressions": 0,
+    "evaluation_round": 1,
+    "repair_attempts_used": 0,
+    "outcome": "pass",
+    "learning_disposition": "not_promoted",
+    "learning_persisted": false
+  }
+}

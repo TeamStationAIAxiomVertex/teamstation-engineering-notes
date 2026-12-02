@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gauntlet Loop"
+  short_description: "Ground, evaluate, repair, and learn safely"
+  default_prompt: "Use $gauntlet-loop to ground this task in the ontology, evaluate it, repair focused failures, and record governed learning."

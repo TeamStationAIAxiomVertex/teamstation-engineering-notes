@@ -1,0 +1,531 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://teamstation.dev/schemas/agentic-squad-plan.schema.json",
+  "title": "TeamStation Agentic Squad Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_id",
+    "policy_version",
+    "squad_id",
+    "objective",
+    "risk_level",
+    "task_complexity",
+    "profile",
+    "delegation",
+    "controller",
+    "specialists",
+    "verifier",
+    "budgets",
+    "data_boundary",
+    "final_checks",
+    "stop_conditions"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "policy_id": {"const": "teamstation.agent_core.agentic_squad"},
+    "policy_version": {"const": "1.0.0"},
+    "squad_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "objective": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "risk_level": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"]
+    },
+    "task_complexity": {
+      "type": "string",
+      "enum": ["simple", "normal", "complex"]
+    },
+    "profile": {
+      "type": "string",
+      "enum": ["controller_only", "focused_pair", "specialist_pair", "verified_squad"]
+    },
+    "delegation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorized", "authority_source", "objective_scoped"],
+      "properties": {
+        "authorized": {"type": "boolean"},
+        "authority_source": {"type": ["string", "null"]},
+        "objective_scoped": {"const": true}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"authorized": {"const": true}},
+            "required": ["authorized"]
+          },
+          "then": {
+            "properties": {
+              "authority_source": {"type": "string", "minLength": 1}
+            }
+          },
+          "else": {
+            "properties": {"authority_source": {"type": "null"}}
+          }
+        }
+      ]
+    },
+    "controller": {"$ref": "#/$defs/controller"},
+    "specialists": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {"$ref": "#/$defs/specialist"}
+    },
+    "verifier": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/verifier"}
+      ]
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_parallel_non_controller_branches",
+        "max_focused_repairs",
+        "max_source_excerpts_per_worker",
+        "max_wall_minutes",
+        "max_model_calls",
+        "max_tool_calls"
+      ],
+      "properties": {
+        "max_parallel_non_controller_branches": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "max_focused_repairs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "max_source_excerpts_per_worker": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "max_wall_minutes": {"type": "integer", "minimum": 1},
+        "max_model_calls": {"type": "integer", "minimum": 1},
+        "max_tool_calls": {"type": "integer", "minimum": 0}
+      }
+    },
+    "data_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contains_raw_protected_data", "allowed_evidence_forms"],
+      "properties": {
+        "contains_raw_protected_data": {"const": false},
+        "allowed_evidence_forms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["public_source", "internal_source", "approved_aggregate", "governed_summary", "stable_locator"]
+          }
+        }
+      }
+    },
+    "final_checks": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "stop_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "delegation": {
+            "properties": {"authorized": {"const": false}},
+            "required": ["authorized"]
+          }
+        },
+        "required": ["delegation"]
+      },
+      "then": {
+        "properties": {
+          "profile": {"const": "controller_only"},
+          "specialists": {"maxItems": 0},
+          "verifier": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"profile": {"const": "controller_only"}}, "required": ["profile"]},
+      "then": {
+        "properties": {
+          "specialists": {"maxItems": 0},
+          "verifier": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"profile": {"const": "focused_pair"}}, "required": ["profile"]},
+      "then": {
+        "properties": {
+          "delegation": {
+            "properties": {"authorized": {"const": true}},
+            "required": ["authorized"]
+          },
+          "specialists": {"minItems": 1, "maxItems": 1},
+          "verifier": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"profile": {"const": "specialist_pair"}}, "required": ["profile"]},
+      "then": {
+        "properties": {
+          "delegation": {
+            "properties": {"authorized": {"const": true}},
+            "required": ["authorized"]
+          },
+          "specialists": {"minItems": 2, "maxItems": 2},
+          "verifier": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"profile": {"const": "verified_squad"}}, "required": ["profile"]},
+      "then": {
+        "properties": {
+          "delegation": {
+            "properties": {"authorized": {"const": true}},
+            "required": ["authorized"]
+          },
+          "verifier": {"$ref": "#/$defs/verifier"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "risk_level": {"enum": ["high", "critical"]}
+        },
+        "required": ["risk_level"]
+      },
+      "then": {
+        "properties": {
+          "profile": {"const": "verified_squad"},
+          "delegation": {
+            "properties": {"authorized": {"const": true}},
+            "required": ["authorized"]
+          },
+          "verifier": {"$ref": "#/$defs/verifier"}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "controller": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "model_route", "authority", "artifact_scope", "required_checks"],
+      "properties": {
+        "role": {"const": "controller"},
+        "model_route": {"$ref": "#/$defs/modelRoute"},
+        "authority": {"$ref": "#/$defs/authority"},
+        "artifact_scope": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "required_checks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "specialist": {
+      "allOf": [
+        {"$ref": "#/$defs/workUnit"},
+        {
+          "type": "object",
+          "properties": {"role": {"const": "specialist"}}
+        }
+      ]
+    },
+    "verifier": {
+      "allOf": [
+        {"$ref": "#/$defs/workUnit"},
+        {
+          "type": "object",
+          "required": ["independence"],
+          "properties": {
+            "role": {"const": "verifier"},
+            "model_route": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tier", "reasoning", "job_focus"],
+              "properties": {
+                "tier": {"const": "frontier"},
+                "reasoning": {"enum": ["high", "xhigh", "ultra"]},
+                "job_focus": {"type": "string", "minLength": 1},
+                "backend": {"const": "codex"},
+                "model_identity": {"type": ["string", "null"]}
+              }
+            },
+            "independence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["required", "retrieval_mode", "inherits_producer_evidence_bundle"],
+              "properties": {
+                "required": {"const": true},
+                "retrieval_mode": {"const": "independent"},
+                "inherits_producer_evidence_bundle": {"const": false}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "workUnit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_unit_id",
+        "role",
+        "objective",
+        "success_criteria",
+        "non_goals",
+        "authority",
+        "capabilities",
+        "artifact_scope",
+        "depends_on_work_unit_ids",
+        "evidence_bundle",
+        "model_route",
+        "budget",
+        "required_checks",
+        "stop_conditions",
+        "data_boundary"
+      ],
+      "properties": {
+        "work_unit_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+        },
+        "role": {"type": "string", "enum": ["specialist", "verifier"]},
+        "objective": {"type": "string", "minLength": 1, "maxLength": 4500},
+        "success_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 1000}
+        },
+        "non_goals": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "authority": {"$ref": "#/$defs/authority"},
+        "capabilities": {"$ref": "#/$defs/capabilities"},
+        "artifact_scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "depends_on_work_unit_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 3}
+        },
+        "evidence_bundle": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {"$ref": "#/$defs/evidence"}
+        },
+        "model_route": {"$ref": "#/$defs/modelRoute"},
+        "budget": {"$ref": "#/$defs/workUnitBudget"},
+        "required_checks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "stop_conditions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "data_boundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["contains_raw_protected_data"],
+          "properties": {
+            "contains_raw_protected_data": {"const": false}
+          }
+        },
+        "independence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "retrieval_mode", "inherits_producer_evidence_bundle"],
+          "properties": {
+            "required": {"type": "boolean"},
+            "retrieval_mode": {"enum": ["provided_bundle", "independent"]},
+            "inherits_producer_evidence_bundle": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed_actions", "forbidden_actions", "approvals", "higher_order_controls_preserved"],
+      "properties": {
+        "allowed_actions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "forbidden_actions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "approvals": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "higher_order_controls_preserved": {"const": true}
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed_tools", "allowed_source_ids", "allowed_write_paths", "external_side_effects"],
+      "properties": {
+        "allowed_tools": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "allowed_source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "allowed_write_paths": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "external_side_effects": {"const": false}
+      }
+    },
+    "modelRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tier", "reasoning", "job_focus"],
+      "properties": {
+        "tier": {
+          "type": "string",
+          "enum": ["economy", "standard", "deep", "frontier"]
+        },
+        "reasoning": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "xhigh", "ultra"]
+        },
+        "job_focus": {"type": "string", "minLength": 1},
+        "backend": {
+          "type": "string",
+          "enum": ["codex", "local_qwen"]
+        },
+        "model_identity": {"type": ["string", "null"]}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"tier": {"const": "frontier"}},
+            "required": ["tier"]
+          },
+          "then": {
+            "properties": {
+              "backend": {"const": "codex"},
+              "reasoning": {"enum": ["high", "xhigh", "ultra"]}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"backend": {"const": "local_qwen"}},
+            "required": ["backend"]
+          },
+          "then": {
+            "required": ["model_identity"],
+            "properties": {
+              "tier": {"enum": ["economy", "standard"]},
+              "reasoning": {"enum": ["low", "medium"]},
+              "model_identity": {
+                "const": "mlx-community/Qwen3-Coder-30B-A3B-Instruct-4bit@6e302ea604ad9ab206367e2c501d1571023e7b6d"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "workUnitBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["output_ceiling_tokens", "max_source_excerpts", "max_tool_calls", "max_wall_minutes"],
+      "properties": {
+        "output_ceiling_tokens": {"type": "integer", "minimum": 1},
+        "max_source_excerpts": {"type": "integer", "minimum": 0, "maximum": 10},
+        "max_tool_calls": {"type": "integer", "minimum": 0},
+        "max_wall_minutes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_system", "source_id", "source_path", "ontology_entity_ids", "sensitivity", "content_form"],
+      "properties": {
+        "source_system": {
+          "type": "string",
+          "enum": ["github", "google_drive", "web", "business_activity", "local"]
+        },
+        "source_id": {"type": "string", "minLength": 1},
+        "source_path": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "ontology_entity_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "sensitivity": {
+          "type": "string",
+          "enum": ["public", "internal", "restricted"]
+        },
+        "content_form": {
+          "type": "string",
+          "enum": ["short_excerpt", "approved_aggregate", "governed_summary", "stable_locator"]
+        },
+        "content": {"type": ["string", "null"], "maxLength": 2000},
+        "sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}

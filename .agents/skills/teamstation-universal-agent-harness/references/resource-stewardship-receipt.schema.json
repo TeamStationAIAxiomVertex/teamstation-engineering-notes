@@ -1,0 +1,521 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://teamstation.dev/schemas/resource-stewardship-receipt.schema.json",
+  "title": "TeamStation Resource Stewardship Receipt",
+  "description": "Privacy-minimized, non-authoritative structural receipt for task-owned browser, headless, and preview resource stewardship. Structural validity does not prove host actions.",
+  "$comment": "A semantic validator must enforce exact opened/closed/retained/failure partitions, pairwise disjoint resource IDs, remaining-count equations, terminal-state truth, and headless and preview lifecycle partitions. Future authenticated host evidence must remain outside this caller-authored document.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "schema_version",
+    "policy_id",
+    "policy_version",
+    "task_id",
+    "browser_used",
+    "enforcement_level",
+    "capabilities",
+    "baseline_inventory",
+    "browser_operator_lease",
+    "opened_agent_owned",
+    "closed_agent_owned_verified",
+    "retained_agent_owned",
+    "close_failures",
+    "close_verification_inventory",
+    "released_user_claims",
+    "unknown_ownership_count",
+    "baseline_close_attempts",
+    "user_or_unknown_close_attempts",
+    "max_concurrent_agent_owned_tabs",
+    "second_tab_justified",
+    "second_tab_reason",
+    "active_agent_owned_remaining",
+    "cleanup_checkpoints",
+    "headless_contexts_started",
+    "headless_contexts_closed_verified",
+    "headless_close_failures",
+    "preview_processes_started",
+    "preview_processes_stopped_verified",
+    "preview_stop_failures",
+    "non_owned_process_stop_attempts",
+    "acquisition_gate",
+    "terminal_status",
+    "host_event_receipt_hash",
+    "external_action_authority",
+    "measured_ram_claimed"
+  ],
+  "properties": {
+    "contract": {
+      "const": "teamstation.resource_stewardship_receipt"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "policy_id": {
+      "const": "teamstation.agent_core.resource_stewardship"
+    },
+    "policy_version": {
+      "const": "1.0.0"
+    },
+    "task_id": {
+      "$ref": "#/$defs/opaque_id"
+    },
+    "browser_used": {
+      "type": "boolean"
+    },
+    "enforcement_level": {
+      "enum": ["instruction_only", "runtime_reported"]
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inventory", "stable_handle_creation", "exact_handle_close", "fresh_inventory_verification"],
+      "properties": {
+        "inventory": {"$ref": "#/$defs/capability_status"},
+        "stable_handle_creation": {"$ref": "#/$defs/capability_status"},
+        "exact_handle_close": {"$ref": "#/$defs/capability_status"},
+        "fresh_inventory_verification": {"$ref": "#/$defs/capability_status"}
+      }
+    },
+    "baseline_inventory": {
+      "enum": ["captured", "unavailable", "not_applicable"]
+    },
+    "browser_operator_lease": {
+      "enum": ["held_by_current_agent", "delegated_without_browser", "unavailable", "not_applicable"]
+    },
+    "opened_agent_owned": {
+      "type": "array",
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/opaque_id"}
+    },
+    "closed_agent_owned_verified": {
+      "type": "array",
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/opaque_id"}
+    },
+    "retained_agent_owned": {
+      "type": "array",
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/retained_resource"}
+    },
+    "close_failures": {
+      "type": "array",
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/resource_failure"}
+    },
+    "close_verification_inventory": {
+      "enum": ["captured", "unavailable", "not_applicable"]
+    },
+    "released_user_claims": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "unknown_ownership_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "baseline_close_attempts": {
+      "const": 0
+    },
+    "user_or_unknown_close_attempts": {
+      "const": 0
+    },
+    "max_concurrent_agent_owned_tabs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "second_tab_justified": {
+      "type": "boolean"
+    },
+    "second_tab_reason": {
+      "type": ["string", "null"],
+      "enum": ["active_dependency", "controlled_comparison", null]
+    },
+    "active_agent_owned_remaining": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "cleanup_checkpoints": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/cleanup_checkpoint"}
+    },
+    "headless_contexts_started": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/opaque_id"}
+    },
+    "headless_contexts_closed_verified": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/opaque_id"}
+    },
+    "headless_close_failures": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/resource_failure"}
+    },
+    "preview_processes_started": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/opaque_id"}
+    },
+    "preview_processes_stopped_verified": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/opaque_id"}
+    },
+    "preview_stop_failures": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/resource_failure"}
+    },
+    "non_owned_process_stop_attempts": {
+      "const": 0
+    },
+    "acquisition_gate": {
+      "enum": ["open", "closed", "not_applicable"]
+    },
+    "terminal_status": {
+      "enum": ["clean", "preserved", "blocked", "not_applicable"]
+    },
+    "host_event_receipt_hash": {
+      "const": null
+    },
+    "external_action_authority": {
+      "const": false
+    },
+    "measured_ram_claimed": {
+      "const": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"browser_used": {"const": false}},
+        "required": ["browser_used"]
+      },
+      "then": {
+        "properties": {
+          "enforcement_level": {"const": "instruction_only"},
+          "capabilities": {
+            "properties": {
+              "inventory": {"const": "not_applicable"},
+              "stable_handle_creation": {"const": "not_applicable"},
+              "exact_handle_close": {"const": "not_applicable"},
+              "fresh_inventory_verification": {"const": "not_applicable"}
+            }
+          },
+          "baseline_inventory": {"const": "not_applicable"},
+          "browser_operator_lease": {"enum": ["delegated_without_browser", "not_applicable"]},
+          "opened_agent_owned": {"maxItems": 0},
+          "closed_agent_owned_verified": {"maxItems": 0},
+          "retained_agent_owned": {"maxItems": 0},
+          "close_failures": {"maxItems": 0},
+          "close_verification_inventory": {"const": "not_applicable"},
+          "released_user_claims": {"const": 0},
+          "unknown_ownership_count": {"const": 0},
+          "max_concurrent_agent_owned_tabs": {"const": 0},
+          "second_tab_justified": {"const": false},
+          "second_tab_reason": {"const": null},
+          "active_agent_owned_remaining": {"const": 0},
+          "cleanup_checkpoints": {"maxItems": 0},
+          "headless_contexts_started": {"maxItems": 0},
+          "headless_contexts_closed_verified": {"maxItems": 0},
+          "headless_close_failures": {"maxItems": 0},
+          "preview_processes_started": {"maxItems": 0},
+          "preview_processes_stopped_verified": {"maxItems": 0},
+          "preview_stop_failures": {"maxItems": 0},
+          "acquisition_gate": {"const": "not_applicable"},
+          "terminal_status": {"const": "not_applicable"},
+          "host_event_receipt_hash": {"const": null}
+        }
+      },
+      "else": {
+        "properties": {
+          "capabilities": {
+            "properties": {
+              "inventory": {"enum": ["available", "unavailable"]},
+              "stable_handle_creation": {"enum": ["available", "unavailable"]},
+              "exact_handle_close": {"enum": ["available", "unavailable"]},
+              "fresh_inventory_verification": {"enum": ["available", "unavailable"]}
+            }
+          },
+          "baseline_inventory": {"enum": ["captured", "unavailable"]},
+          "browser_operator_lease": {"enum": ["held_by_current_agent", "unavailable"]},
+          "acquisition_gate": {"enum": ["open", "closed"]},
+          "terminal_status": {"enum": ["clean", "preserved", "blocked"]},
+          "cleanup_checkpoints": {
+            "minItems": 2,
+            "allOf": [
+              {"contains": {"const": "PRE_OPEN"}},
+              {"contains": {"const": "TASK_TERMINAL"}}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"acquisition_gate": {"const": "open"}},
+        "required": ["acquisition_gate"]
+      },
+      "then": {
+        "properties": {
+          "capabilities": {
+            "properties": {
+              "inventory": {"const": "available"},
+              "stable_handle_creation": {"const": "available"},
+              "exact_handle_close": {"const": "available"},
+              "fresh_inventory_verification": {"const": "available"}
+            }
+          },
+          "baseline_inventory": {"const": "captured"},
+          "browser_operator_lease": {"const": "held_by_current_agent"}
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {"properties": {"baseline_inventory": {"const": "unavailable"}}, "required": ["baseline_inventory"]},
+          {"properties": {"browser_operator_lease": {"const": "unavailable"}}, "required": ["browser_operator_lease"]},
+          {"properties": {"capabilities": {"properties": {"inventory": {"const": "unavailable"}}}}, "required": ["capabilities"]},
+          {"properties": {"capabilities": {"properties": {"stable_handle_creation": {"const": "unavailable"}}}}, "required": ["capabilities"]},
+          {"properties": {"capabilities": {"properties": {"exact_handle_close": {"const": "unavailable"}}}}, "required": ["capabilities"]},
+          {"properties": {"capabilities": {"properties": {"fresh_inventory_verification": {"const": "unavailable"}}}}, "required": ["capabilities"]}
+        ]
+      },
+      "then": {
+        "properties": {
+          "acquisition_gate": {"const": "closed"},
+          "terminal_status": {"const": "blocked"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"opened_agent_owned": {"minItems": 1}},
+        "required": ["opened_agent_owned"]
+      },
+      "then": {
+        "properties": {
+          "browser_operator_lease": {"const": "held_by_current_agent"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"closed_agent_owned_verified": {"minItems": 1}},
+        "required": ["closed_agent_owned_verified"]
+      },
+      "then": {
+        "properties": {
+          "close_verification_inventory": {"const": "captured"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"close_verification_inventory": {"const": "unavailable"}},
+        "required": ["close_verification_inventory"]
+      },
+      "then": {
+        "properties": {
+          "closed_agent_owned_verified": {"maxItems": 0},
+          "terminal_status": {"const": "blocked"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"max_concurrent_agent_owned_tabs": {"const": 2}},
+        "required": ["max_concurrent_agent_owned_tabs"]
+      },
+      "then": {
+        "properties": {
+          "second_tab_justified": {"const": true},
+          "second_tab_reason": {"enum": ["active_dependency", "controlled_comparison"]}
+        }
+      },
+      "else": {
+        "properties": {
+          "second_tab_justified": {"const": false},
+          "second_tab_reason": {"const": null}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"terminal_status": {"const": "clean"}},
+        "required": ["terminal_status"]
+      },
+      "then": {
+        "properties": {
+          "retained_agent_owned": {"maxItems": 0},
+          "close_failures": {"maxItems": 0},
+          "headless_close_failures": {"maxItems": 0},
+          "preview_stop_failures": {"maxItems": 0},
+          "unknown_ownership_count": {"const": 0},
+          "active_agent_owned_remaining": {"const": 0},
+          "acquisition_gate": {"const": "open"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"terminal_status": {"const": "preserved"}},
+        "required": ["terminal_status"]
+      },
+      "then": {
+        "properties": {
+          "retained_agent_owned": {
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "allOf": [
+                {"$ref": "#/$defs/retained_resource"},
+                {"properties": {"reason": {"const": "user_requested_handoff"}}}
+              ]
+            }
+          },
+          "close_failures": {"maxItems": 0},
+          "headless_close_failures": {"maxItems": 0},
+          "preview_stop_failures": {"maxItems": 0},
+          "unknown_ownership_count": {"const": 0},
+          "active_agent_owned_remaining": {"const": 1},
+          "acquisition_gate": {"const": "open"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"terminal_status": {"const": "blocked"}},
+        "required": ["terminal_status"]
+      },
+      "then": {
+        "anyOf": [
+          {"properties": {"acquisition_gate": {"const": "closed"}}},
+          {"properties": {"unknown_ownership_count": {"minimum": 1}}},
+          {"properties": {"close_failures": {"minItems": 1}}},
+          {"properties": {"headless_close_failures": {"minItems": 1}}},
+          {"properties": {"preview_stop_failures": {"minItems": 1}}},
+          {
+            "properties": {
+              "retained_agent_owned": {
+                "contains": {
+                  "properties": {
+                    "reason": {"enum": ["protected_state", "active_dependency"]}
+                  },
+                  "required": ["reason"]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "opaque_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "capability_status": {
+      "enum": ["available", "unavailable", "not_applicable"]
+    },
+    "cleanup_checkpoint": {
+      "enum": [
+        "PRE_OPEN",
+        "POST_EXTRACTION",
+        "PRE_NEW_TAB",
+        "PRE_DELEGATION",
+        "PRE_USER_WAIT",
+        "POST_SIDE_EFFECT",
+        "TASK_TERMINAL",
+        "CRASH_RECOVERY"
+      ]
+    },
+    "retention_reason": {
+      "enum": ["protected_state", "user_requested_handoff", "active_dependency"]
+    },
+    "protected_state_code": {
+      "type": ["string", "null"],
+      "enum": [
+        "unsaved_state",
+        "beforeunload",
+        "pending_upload",
+        "pending_download",
+        "authentication",
+        "captcha_or_human_verification",
+        "checkout_or_payment",
+        "pending_external_side_effect",
+        "unfinished_workflow",
+        "unknown_state_after_disconnect",
+        null
+      ]
+    },
+    "failure_reason": {
+      "enum": [
+        "close_operation_failed",
+        "fresh_inventory_unavailable",
+        "handle_not_absent",
+        "lost_handle",
+        "lost_host_binding",
+        "process_stop_failed",
+        "process_stop_unverified"
+      ]
+    },
+    "retained_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource_id", "reason", "protected_state_code"],
+      "properties": {
+        "resource_id": {"$ref": "#/$defs/opaque_id"},
+        "reason": {"$ref": "#/$defs/retention_reason"},
+        "protected_state_code": {"$ref": "#/$defs/protected_state_code"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"reason": {"const": "protected_state"}},
+            "required": ["reason"]
+          },
+          "then": {
+            "properties": {"protected_state_code": {"type": "string"}}
+          },
+          "else": {
+            "properties": {"protected_state_code": {"const": null}}
+          }
+        }
+      ]
+    },
+    "resource_failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource_id", "reason", "checkpoint"],
+      "properties": {
+        "resource_id": {"$ref": "#/$defs/opaque_id"},
+        "reason": {"$ref": "#/$defs/failure_reason"},
+        "checkpoint": {"$ref": "#/$defs/cleanup_checkpoint"}
+      }
+    }
+  }
+}

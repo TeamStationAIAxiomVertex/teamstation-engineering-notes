@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "contract": "teamstation.resource_governance_runtime_contract",
+  "contract_version": "2.0.0",
+  "policy": {
+    "policy_id": "teamstation.agent_core.resource_governance_runtime",
+    "version": "2.0.0",
+    "status": "PROPOSED",
+    "runtime_enforced": false,
+    "sensitivity": "internal",
+    "owner": "TeamStation AI",
+    "resource_uri": "teamstation://resource-governance/runtime-lifecycle/v2",
+    "extends_policy_id": "teamstation.agent_core.resource_stewardship",
+    "extends_policy_version": "1.0.0",
+    "competing_installed_policy": false,
+    "source_provenance": {
+      "system": "repository_workspace",
+      "repository": "TeamStationAIAxiomVertex/teamstation-agent-core-mcp",
+      "path": "docs/teamstation-agent-core/resource-governance-runtime-addendum.md",
+      "source_revision": "runtime_resolved",
+      "github_main_provenance": false
+    }
+  },
+  "machine_profile": {
+    "id": "MAC_36_GB",
+    "architecture": "apple_silicon",
+    "unified_memory_gib": 36
+  },
+  "budgets": {
+    "normal": {
+      "active_task_runtimes_total": 3,
+      "active_specialists": 2,
+      "nested_agent_dispatch": 0,
+      "browser_custodians": 1,
+      "agent_owned_sidecar_tabs_total": 3,
+      "agent_owned_sidecar_tabs_per_agent": 1,
+      "browser_automation_contexts": 1,
+      "computer_use_sessions": 1,
+      "preview_or_development_server_leases": 1,
+      "persisted_user_handoff_resources": 1,
+      "dedicated_mcp_instances_per_server_task": 1
+    },
+    "restricted": {
+      "active_task_runtimes_total": 1,
+      "active_specialists": 0,
+      "nested_agent_dispatch": 0,
+      "browser_custodians": 1,
+      "agent_owned_sidecar_tabs_total": 1,
+      "agent_owned_sidecar_tabs_per_agent": 1,
+      "existing_browser_automation_contexts_max": 1,
+      "new_browser_automation_contexts": 0,
+      "existing_computer_use_sessions_max": 1,
+      "new_computer_use_sessions": 0,
+      "new_preview_or_development_server_leases": 0,
+      "persisted_user_handoff_resources": 1,
+      "new_dedicated_mcp_instances": 0
+    },
+    "critical": {
+      "controller_runtimes": 1,
+      "active_specialists": 0,
+      "nested_agent_dispatch": 0,
+      "new_browser_custodians": 0,
+      "new_agent_owned_sidecar_tabs": 0,
+      "new_browser_automation_contexts": 0,
+      "new_computer_use_sessions": 0,
+      "new_preview_or_development_server_leases": 0,
+      "protected_user_handoff_resources_max": 1,
+      "new_dedicated_mcp_instances": 0
+    },
+    "verifier_replaces_released_specialist_slot": true,
+    "controller_delegates_spawn_authority": false
+  },
+  "ttl_seconds": {
+    "idle_agent_runtime": 180,
+    "sidecar_warm_retention_without_active_step": 300,
+    "blocked_task_browser_retention": 300,
+    "authenticated_handoff_lease": 900,
+    "preview_exception_lease": 1800,
+    "orphan_reconciliation_grace": 30,
+    "idle_hidden_webview": 60,
+    "idle_browser_operator": 120,
+    "janitor_interval": 30,
+    "automatic_exception_renewals_max": 1
+  },
+  "pressure_policy": {
+    "state_order": ["NORMAL", "WATCH", "RESTRICTED", "CRITICAL", "RECOVERY"],
+    "missing_telemetry_state": "RESTRICTED",
+    "preferred_memory_metric": "PHYSICAL_FOOTPRINT",
+    "fallback_memory_metric": "RSS_PROXY",
+    "unknown_memory_metric": "UNKNOWN",
+    "thresholds": {
+      "WATCH": {
+        "system_pressure": ["YELLOW"],
+        "host_footprint_gib_min": 8,
+        "backend_footprint_gib_min": 6,
+        "swap_growth_gib_min": 1,
+        "swap_window_seconds": 600,
+        "resource_cap_fraction_min": 0.8
+      },
+      "RESTRICTED": {
+        "yellow_persistence_seconds": 60,
+        "host_footprint_gib_min": 12,
+        "backend_footprint_gib_min": 9,
+        "swap_growth_gib_min": 2,
+        "swap_window_seconds": 600,
+        "ownership_telemetry_failure": true,
+        "hard_cap_would_be_exceeded": true
+      },
+      "CRITICAL": {
+        "system_pressure": ["RED"],
+        "application_memory_warning": true,
+        "host_footprint_gib_min": 18,
+        "backend_footprint_gib_min": 12,
+        "swap_growth_gib_min": 4,
+        "swap_window_seconds": 600,
+        "host_pause": true,
+        "reconciliation_failure": true
+      },
+      "RECOVERY_TO_NORMAL": {
+        "green_persistence_seconds": 300,
+        "host_footprint_gib_below": 8,
+        "backend_footprint_gib_below": 6,
+        "rapid_swap_growth": false,
+        "ledger_reconciled": true,
+        "unleased_agent_owned_orphans": 0
+      }
+    }
+  },
+  "enums": {
+    "ownership": ["AGENT_OWNED", "USER_OWNED", "PLATFORM_MANAGED", "SHARED", "UNCLASSIFIED"],
+    "relevance": ["REQUIRED_NOW", "REQUIRED_NEXT", "HANDOFF", "NOT_REQUIRED"],
+    "sidecar_lifecycle": ["PROPOSED", "RESERVED", "OPENING", "ACTIVE", "REQUIRED_NEXT", "CLOSE_DUE", "CLOSING", "CLOSED", "VERIFIED_RELEASED"],
+    "sidecar_exception": ["HANDOFF", "BLOCKED_UNSAVED", "OPEN_FAILED", "CLOSE_FAILED", "ORPHANED", "OWNERSHIP_UNKNOWN"],
+    "agent_runtime_lifecycle": ["PLANNED", "DISPATCHED", "ACTIVE", "CHECKPOINTING", "RESULT_RECEIVED", "RECONCILING", "TERMINATED", "VERIFIED_RELEASED"],
+    "process_group_lifecycle": ["DECLARED", "STARTING", "RUNNING", "QUIESCING", "STOPPED", "VERIFIED_RELEASED"],
+    "admission_result": ["ADMIT", "REUSE_EXISTING", "DEFER_UNTIL_SLOT_RELEASED", "DENY_RESOURCE_PRESSURE", "DENY_OWNERSHIP_UNKNOWN", "DENY_CLEANUP_UNAVAILABLE"],
+    "pressure_state": ["NORMAL", "WATCH", "RESTRICTED", "CRITICAL", "RECOVERY", "UNKNOWN"],
+    "memory_metric_type": ["PHYSICAL_FOOTPRINT", "RSS_PROXY", "UNKNOWN"],
+    "terminal_status": ["COMPLETE", "PARTIAL", "BLOCKED", "FAILED"],
+    "rollout_stage": ["POLICY_WRITTEN", "SHADOW", "TAB_ENFORCED", "RUNTIME_ENFORCED", "PRESSURE_ENFORCED", "VERIFIED"]
+  },
+  "admission": {
+    "required_terms": [
+      "ownership_known",
+      "exact_purpose_exists",
+      "existing_resource_cannot_safely_serve_the_purpose",
+      "cleanup_handler_exists",
+      "ledger_is_available",
+      "resource_budget_has_capacity",
+      "pressure_state_allows_creation",
+      "task_authority_allows_use"
+    ],
+    "results": ["ADMIT", "REUSE_EXISTING", "DEFER_UNTIL_SLOT_RELEASED", "DENY_RESOURCE_PRESSURE", "DENY_OWNERSHIP_UNKNOWN", "DENY_CLEANUP_UNAVAILABLE"],
+    "close_before_open_at_cap": true,
+    "host_minted_lease_required": true,
+    "agent_authored_id_establishes_ownership": false
+  },
+  "safe_close": {
+    "required_terms": [
+      "ownership_is_agent_owned",
+      "identity_matches_ledger",
+      "no_active_tool_call",
+      "no_unsaved_user_work",
+      "no_beforeunload_protection",
+      "no_active_upload_or_download",
+      "no_authentication_callback",
+      "no_captcha_or_user_handoff",
+      "no_payment_or_protected_transaction",
+      "no_pending_user_approval",
+      "required_evidence_is_persisted",
+      "cleanup_target_is_exact"
+    ],
+    "verified_release_requires": [
+      "ui_or_tool_handle_absent",
+      "runtime_lease_released",
+      "task_owned_descendants_exited_or_returned_to_shared_pool",
+      "task_scoped_mcp_leases_released",
+      "post_close_pressure_sample_recorded"
+    ]
+  },
+  "authority_boundaries": {
+    "close_user_owned_resources": false,
+    "close_shared_resources": false,
+    "close_platform_managed_resources": false,
+    "close_unclassified_resources": false,
+    "force_quit_main_application": false,
+    "broad_process_name_termination": false,
+    "discard_unsaved_or_protected_state": false,
+    "submit_external_action": false,
+    "expand_resource_budget_from_tool_availability": false,
+    "resource_pressure_broadens_authority": false,
+    "exact_agent_owned_cleanup_requires_safe_close": true,
+    "main_application_restart_requires_explicit_user_approval": true
+  },
+  "host_contract": {
+    "required_components": [
+      "ownership_registry",
+      "admission_interceptor",
+      "lifecycle_hooks",
+      "pressure_sampler",
+      "cleanup_executor",
+      "orphan_reconciler",
+      "receipt_writer",
+      "idle_janitor"
+    ],
+    "required_hooks": [
+      "beforeAgentDispatch",
+      "beforeTabOpen",
+      "beforeBrowserContextOpen",
+      "beforeComputerUseStart",
+      "beforePersistentProcessStart",
+      "afterToolUse",
+      "onAgentResult",
+      "onAgentFailed",
+      "onAgentInterrupted",
+      "onTaskBlocked",
+      "onTaskCancelled",
+      "onTaskTimeout",
+      "onTaskClosed",
+      "onTaskArchived",
+      "onTaskDeleted",
+      "onPressureChange",
+      "onHostReconnect",
+      "onAppServerDisconnected",
+      "onRendererProcessGone",
+      "onChildProcessGone",
+      "onCrashRecovery",
+      "beforeFinalReport"
+    ],
+    "controlled_tools": [
+      "resource_preflight",
+      "resource_register",
+      "resource_heartbeat",
+      "resource_release",
+      "resource_reconcile",
+      "resource_pressure",
+      "resource_receipt"
+    ],
+    "tools_report_policy_only": true,
+    "tools_may_close_user_owned_resources": false,
+    "host_receipt_required_for_authoritative_cleanup": true,
+    "caller_authored_host_receipt_authoritative": false
+  },
+  "rollout": {
+    "current_stage": "POLICY_WRITTEN",
+    "stages": {
+      "POLICY_WRITTEN": {"runtime_actions": false, "runtime_enforcement_claim": false},
+      "SHADOW": {"logs_proposed_cleanup": true, "closes_resources": false},
+      "TAB_ENFORCED": {"verified_agent_owned_tabs": true, "runtime_process_cleanup": false},
+      "RUNTIME_ENFORCED": {"task_runtime_and_exact_process_groups": true, "main_application_auto_restart": false},
+      "PRESSURE_ENFORCED": {"pressure_state_dispatch_gates": true, "controlled_critical_tests_required": true},
+      "VERIFIED": {"all_conformance_tests_required": true, "live_host_receipts_required": true}
+    }
+  },
+  "structural_receipt": {
+    "schema_path": ".agents/skills/teamstation-universal-agent-harness/references/resource-reconciliation-receipt.schema.json",
+    "caller_authored": true,
+    "metadata_only": true,
+    "authoritative_runtime_proof": false,
+    "required_fields": [
+      "task_id",
+      "policy_version",
+      "machine_profile",
+      "pressure_signals",
+      "resource_counts",
+      "user_owned_resources_touched",
+      "platform_processes_force_quit",
+      "structural_gate",
+      "task_status",
+      "external_action_authority",
+      "runtime_cleanup_verified",
+      "host_attestation_authoritative"
+    ],
+    "forbidden_payload_classes": ["urls", "titles", "queries", "page_content", "form_content", "credentials", "tokens", "cookies", "protected_records"]
+  },
+  "conformance": {
+    "required_test_count": 40,
+    "all_tests_required_for_verified_stage": true,
+    "agent_owned_persistent_registration_target": 1.0,
+    "user_owned_resources_closed_target": 0,
+    "active_tool_calls_terminated_by_routine_cleanup_target": 0,
+    "unleased_agent_owned_orphans_after_grace_target": 0
+  }
+}

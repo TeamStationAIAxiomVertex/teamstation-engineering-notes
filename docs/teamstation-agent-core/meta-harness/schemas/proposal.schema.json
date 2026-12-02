@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mco.local/schemas/proposal.schema.json",
+  "title": "MCO Harness Change Proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proposal_id",
+    "base_harness_version",
+    "evidence_ids",
+    "root_cause_hypothesis",
+    "target_component",
+    "editable_surface",
+    "diff_ref",
+    "expected_improvement",
+    "at_risk_behaviors",
+    "held_in_case_ids",
+    "held_out_case_ids",
+    "predicted_cost_ratio",
+    "predicted_latency_ratio",
+    "rollback_ref",
+    "risk_level",
+    "decision"
+  ],
+  "properties": {
+    "proposal_id": { "type": "string", "pattern": "^PROP-[A-Z0-9-]+$" },
+    "base_harness_version": { "type": "string", "minLength": 1 },
+    "evidence_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "root_cause_hypothesis": { "type": "string", "minLength": 1 },
+    "target_component": {
+      "enum": [
+        "system_prompt",
+        "tool_description",
+        "tool_implementation",
+        "middleware",
+        "skill",
+        "subagent_configuration",
+        "long_term_memory",
+        "workflow"
+      ]
+    },
+    "editable_surface": { "type": "string", "minLength": 1 },
+    "diff_ref": { "type": "string", "minLength": 1 },
+    "expected_improvement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metric", "minimum_delta", "mechanism"],
+      "properties": {
+        "metric": { "type": "string" },
+        "minimum_delta": { "type": "number" },
+        "mechanism": { "type": "string" }
+      }
+    },
+    "at_risk_behaviors": { "type": "array", "items": { "type": "string" } },
+    "held_in_case_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "held_out_case_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "predicted_cost_ratio": { "type": "number", "exclusiveMinimum": 0 },
+    "predicted_latency_ratio": { "type": "number", "exclusiveMinimum": 0 },
+    "rollback_ref": { "type": "string", "minLength": 1 },
+    "risk_level": { "enum": ["low", "medium", "high", "critical"] },
+    "decision": { "enum": ["pending", "promote", "shadow", "revise", "reject", "human_review"] },
+    "evaluation_ref": { "type": ["string", "null"] },
+    "release_version": { "type": ["string", "null"] }
+  }
+}
+

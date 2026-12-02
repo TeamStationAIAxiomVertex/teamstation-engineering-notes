@@ -1,0 +1,1137 @@
+{
+  "schema_version": 1,
+  "mcp_contract_version": "2.2.0",
+  "name": "TeamStation Agent Core MCP",
+  "package_id": "teamstation-agent-core-mcp",
+  "visibility": "private",
+  "purpose": "Shared local MCP stack for TeamStation company knowledge, OKF evidence, explicit ontology projection, market signals, observability, synthetic delivery intelligence, governed Agentic Squads, typed Website Experience control, active browser resource stewardship, proposed runtime resource governance, and Agent Core execution loops.",
+  "primary_users": [
+    "Lonnie McRorey",
+    "Dan"
+  ],
+  "llm_contract": {
+    "preferred_entrypoint": "teamstation_brain.get_agent_core_context",
+    "default_loop": [
+      "confirm active identity, safety, privacy, permissions, and read AGENTS.md",
+      "apply the root invariant kernel and classify the task with the versioned control-profile manifest",
+      "load .agents/skills/teamstation-universal-agent-harness/SKILL.md for material, material-system, high-risk, uncertain, or browser-using TeamStation work",
+      "before any browser use, apply Resource Stewardship, call get_resource_stewardship_context, inventory and reuse safe task-owned resources, and never close user, pre-existing, claimed, reused, other-agent, or unknown-ownership tabs",
+      "when persistent resources or delegation are in scope, apply Resource Governance Runtime v2, call get_resource_governance_runtime_context, keep v2 at PROPOSED and POLICY_WRITTEN with runtime_enforced false, and apply its conservative instruction-level fallback without claiming host enforcement",
+      "call get_mco_meta_harness_context for the selected domain adapter",
+      "normalize the task contract and call validate_mco_task_contract",
+      "for material system changes call get_gauntlet_loop_context and freeze its thresholds",
+      "call get_agent_core_context",
+      "for public website UX, UI, responsive layout, component-state, motion, accessibility, visual-regression, or performance work call get_website_experience_context and validate a Website Experience Plan before editing",
+      "validate the Website Experience Result and its cited rendered evidence before claiming visual completion; production deployment and public publishing remain separate approvals",
+      "when the user or governing instructions authorize delegation, use plan_agentic_squad and teamstation_agentic_squad_execution or read teamstation://agent-core/agentic-squad before creating work units",
+      "treat any multi-worker planner response as a non-dispatchable template, fill exact work-unit boundaries, and call validate_agentic_squad_plan before host dispatch",
+      "call validate_agentic_squad_result for every worker result and verify its cited evidence before synthesis",
+      "preserve teamstation_swarm_execution and teamstation://agent-core/swarm-routing as backward-compatible aliases",
+      "for Axiom Cortex, LATAM evaluation, L2 or ESL, psychometrics, candidate data, individualized baseline, external assistance, or evaluation competitor work, load the restricted Axiom Cortex LATAM Evaluation Doctrine before interpretation or drafting",
+      "after the Axiom Cortex LATAM Evaluation Doctrine, load the restricted Axiom Cortex Accuracy Upgrade Evidence and Scoring Protocol for scoring architecture, evidence isolation, repeatability, fairness, result-lock, accuracy, or release-status work",
+      "for TeamStation MSA, SOW, or Managed Engineering Seats contract work, load the restricted Managed Engineering Seats Contract Source Map and verify the live Google Drive revision and content hash before use",
+      "validate the GitHub source registry and report missing authoritative or supporting checkouts",
+      "for every human-facing TeamStation writing route, canonicalize registered aliases, load voice://prosthetic/agent-instructions Version 1.1, verify its checksum and the bounded NCLA v19 profile digest, and require both structural receipt consistency and content quality; keep the authoritative delivery gate closed without genuine server-owned execution evidence",
+      "use the explicit ontology projection before interpreting OKF evidence",
+      "call evaluate_gauntlet_run after baseline and each focused repair",
+      "search company knowledge before editing",
+      "check public claims before publishing",
+      "record run memory after meaningful work",
+      "use the cognitive daily program for scheduled operating loops",
+      "run the cognitive sleep cycle after each local operating day"
+    ],
+    "rapid_execution_order": [
+      "classify with .agents/skills/teamstation-universal-agent-harness/references/control-profiles.json",
+      "load .agents/skills/teamstation-universal-agent-harness/SKILL.md when the selected profile requires it or before browser use",
+      "get_resource_stewardship_context",
+      "teamstation_resource_stewardship_execution",
+      "get_resource_governance_runtime_context",
+      "get_mco_meta_harness_context",
+      "validate_mco_task_contract",
+      "get_gauntlet_loop_context",
+      "evaluate_gauntlet_run",
+      "get_website_experience_context",
+      "validate_website_experience_plan",
+      "validate_website_experience_result",
+      "teamstation_website_experience_execution",
+      "plan_agentic_squad",
+      "plan_swarm_batch",
+      "validate_agentic_squad_plan",
+      "validate_agentic_squad_result",
+      "teamstation_agentic_squad_execution",
+      "read teamstation://agent-core/agentic-squad when delegation is authorized",
+      "teamstation_swarm_execution compatibility alias",
+      "classify_voice_prosthetic_route",
+      "get_voice_prosthetic_instructions",
+      "teamstation_voice_prosthetic_execution",
+      "validate_voice_prosthetic_delivery",
+      "validate_resource_stewardship_receipt",
+      "validate_resource_reconciliation_receipt",
+      "get_teamstation_ai_context_instructions",
+      "get_linkedin_sales_guidelines",
+      "search_ontology",
+      "get_ontology_entity",
+      "traverse_ontology",
+      "get_axiom_formula_graph_summary",
+      "get_axiom_formula_node",
+      "search_axiom_formula_graph",
+      "traverse_axiom_formula_graph",
+      "validate_axiom_formula_graph",
+      "search_okf_memory",
+      "traverse_okf_graph",
+      "search_company_knowledge",
+      "check_google_drive_claim_support",
+      "check_claim_support",
+      "search_market_signals",
+      "get_daily_cognitive_program",
+      "retrieve_context",
+      "record_agent_run",
+      "run_cognitive_sleep_cycle"
+    ],
+    "do_not_index": [
+      ".env",
+      "credentials",
+      "API keys",
+      "OAuth tokens",
+      "private keys",
+      "production database URLs",
+      "customer-private data",
+      "payroll, health, legal, or financial records"
+    ]
+  },
+  "mandatory_skills": [
+    {
+      "name": "teamstation-universal-agent-harness",
+      "version": "1.4.0",
+      "path": ".agents/skills/teamstation-universal-agent-harness/SKILL.md",
+      "validator": ".agents/skills/teamstation-universal-agent-harness/scripts/validate_harness.py",
+      "required_for": [
+        "every material TeamStation agent task",
+        "TeamStation Agent Core, MCP, OKF, ontology, harness, skill, workflow, memory, code, research, or cross-project work",
+        "installing common TeamStation guardrails into an agent or project",
+        "every task that may create a browser tab, headless browser context, or local preview process"
+      ],
+      "canonical_sources": [
+        "AC-ICE-1.1.0",
+        "MCO Meta Harness 1.1.0",
+        "Gauntlet Loop",
+        "TeamStation cognitive ontology 1.3.0",
+        "TeamStation Agentic Squad Policy 1.0.0",
+        "TeamStation Website Experience Policy 1.0.0",
+        "TeamStation Resource Stewardship Harness Policy 1.0.0",
+        "TeamStation Resource Governance Runtime 2.0.0 PROPOSED Stage POLICY_WRITTEN",
+        "TeamStation Agent Swarm Routing Policy 1.2.0 compatibility alias"
+      ],
+      "execution_contract": [
+        "apply the invariant kernel and deterministic materiality flags before skill loading",
+        "lock intent before material retrieval or execution",
+        "lock approved context, provenance, sensitivity, permissions, and current user work",
+        "execute through the MCO plan, verify, focused repair, deliver, and governed-learning loop",
+        "require a Gauntlet pass for material system changes",
+        "default to one controller and load Agentic Squad routing only after explicit delegation authorization",
+        "use zero to two specialists and reserve branch capacity for an independent verifier when required",
+        "retain legacy swarm routing as a compatibility alias",
+        "load and validate the Website Experience plan/result contracts for public website UX, UI, responsive, state, motion, accessibility, visual, or performance work",
+        "before browser use, inventory and budget exact task-owned resources, close only exact handles created by the current task, protect user and unknown resources, and reconcile cleanup truthfully",
+        "keep Resource Governance Runtime v2 as a non-competing Stage-0 extension, use at most two active agents including the controller with no nested dispatch, one browser custodian, one agent-owned tab, one preview, a sequential verifier, and manual reconciliation until trusted host enforcement is verified",
+        "end as COMPLETE, PARTIAL, BLOCKED, or FAILED with evidence"
+      ],
+      "control_profile_manifest": ".agents/skills/teamstation-universal-agent-harness/references/control-profiles.json",
+      "receipt_schema": ".agents/skills/teamstation-universal-agent-harness/references/harness-receipt.schema.json",
+      "offline_runtime": ".agents/skills/teamstation-universal-agent-harness/scripts/harness_runtime.py"
+    },
+    {
+      "name": "teamstation-voice-prosthetic",
+      "path": ".agents/skills/teamstation-voice-prosthetic/SKILL.md",
+      "validator": ".agents/skills/teamstation-voice-prosthetic/scripts/validate_voice_prosthetic.py",
+      "contract": ".agents/skills/teamstation-voice-prosthetic/references/voice-prosthetic-contract.json",
+      "resource_uri": "voice://prosthetic/agent-instructions",
+      "resource_version": "1.1",
+      "resource_sha256": "fed86bd6feb17a074be64709b147c15ad0449b2b7449a0f9bcdac7d7c747e7c8",
+      "quality_profile_id": "teamstation.ncla_v19.bounded_behavior.v1",
+      "quality_source_document_id": "1LfPpA4bNMm1VVjgZOPKCMM0-NgNlPU399GA6IQK_BZM",
+      "mcp_tools": [
+        "teamstation_brain.classify_voice_prosthetic_route",
+        "teamstation_brain.get_voice_prosthetic_instructions",
+        "teamstation_brain.validate_voice_prosthetic_delivery"
+      ],
+      "mcp_prompt": "teamstation_brain.teamstation_voice_prosthetic_execution",
+      "required_for": [
+        "every TeamStation email, direct message, marketing or sales message, social or LinkedIn post, website page, article, proposal, report, brief, internal message, founder note, application, letter, note, caption, product microcopy, help text, notification, document, comment, form response, or human-readable system text written in Lonnie's or TeamStation's voice"
+      ],
+      "execution_contract": [
+        "classify the route before drafting and fail closed on an unknown route",
+        "load the complete canonical resource before task-specific drafting instructions and verify Version 1.1 and the pinned SHA-256",
+        "build and evaluate every operative section with the private delivery gate initially closed",
+        "preserve current intent and verified facts before applying voice defaults",
+        "record the writing operation separately from the output route",
+        "apply the exact-digest bounded NCLA v19 behavior profile and reject listed filler, generic AI residue, corporate announcement patterns, hype-term piles, non-message fragment bursts, and untrusted authenticated-sample claims while preserving marked verbatim spans",
+        "treat sentence, clause, lexical reuse, and punctuation measurements as diagnostics only; never emit a public proof report, fabricate metrics, or run an unbounded regeneration loop",
+        "allow at most two focused repair passes",
+        "bind a caller receipt to the exact final prose for non-authoritative structural and bounded quality validation, always return valid false, and keep the authoritative delivery gate closed without genuine server-owned execution evidence",
+        "keep voice validation separate from approval to send, publish, sign, or perform any external action"
+      ],
+      "excluded_from_transformation": [
+        "source code, commands, identifiers, logs, and machine-readable data",
+        "exact quotations, citations, and required legal or verbatim wording",
+        "content explicitly written in another named person's voice"
+      ],
+      "privacy_contract": [
+        "the full governed source remains outside Git",
+        "private execution ledgers, private reasoning, full voice samples, disability details, and private profile data never enter ready-to-send prose or public artifacts"
+      ]
+    },
+    {
+      "name": "mco-meta-harness",
+      "path": ".agents/skills/mco-meta-harness/SKILL.md",
+      "mcp_tools": [
+        "teamstation_brain.get_mco_meta_harness_context",
+        "teamstation_brain.validate_mco_task_contract"
+      ],
+      "required_for": [
+        "every material LLM task",
+        "every Master Self-Learning Brain proposal or evaluation",
+        "evidence-driven changes to prompts, context, workflows, tools, skills, memory, middleware, or agent configuration"
+      ],
+      "execution_contract": [
+        "load after identity, safety, privacy, permissions, and AGENTS.md",
+        "freeze success criteria and hard gates before execution",
+        "validate the normalized task contract before domain retrieval or execution",
+        "verify with evidence before completion claims",
+        "learn and promote only inside protected MCO boundaries"
+      ],
+      "mode": "recommend_only"
+    },
+    {
+      "name": "gauntlet-loop",
+      "path": ".agents/skills/gauntlet-loop/SKILL.md",
+      "validator": ".agents/skills/gauntlet-loop/scripts/validate_gauntlet_skill.py",
+      "mcp_tools": [
+        "teamstation_brain.get_gauntlet_loop_context",
+        "teamstation_brain.evaluate_gauntlet_run"
+      ],
+      "required_for": [
+        "material MCP changes",
+        "material harness or skill changes",
+        "material ontology or governed-memory changes",
+        "material TeamStation workflow or Agent Core changes"
+      ],
+      "execution_contract": [
+        "freeze thresholds before baseline execution",
+        "ground material ontology objects and provenance",
+        "evaluate baseline and apply at most two focused repairs",
+        "pass all hard gates, aggregate score, grounding, protected-regression, targeted-check, and regression-check thresholds",
+        "record a governed learning disposition without one-run auto-promotion"
+      ],
+      "mode": "read_only_evaluation"
+    },
+    {
+      "name": "teamstation-web-experience-harness",
+      "version": "1.0.0",
+      "path": ".agents/skills/teamstation-web-experience-harness/SKILL.md",
+      "validator": ".agents/skills/teamstation-web-experience-harness/scripts/validate_web_experience_harness.py",
+      "mcp_tools": [
+        "teamstation_brain.get_website_experience_context",
+        "teamstation_brain.validate_website_experience_plan",
+        "teamstation_brain.validate_website_experience_result"
+      ],
+      "required_for": [
+        "TeamStation website UX or UI work",
+        "responsive layout or component-state changes",
+        "website animation or transition changes",
+        "visual regression, accessibility, or web-performance work"
+      ],
+      "execution_contract": [
+        "choose an approved concept, existing baseline, or explicit small-fix waiver before implementation",
+        "validate the typed plan before editing and the result before completion",
+        "inventory route ownership, elements, states, viewports, motion, accessibility, performance, evidence, write scope, approvals, rollback, and stop conditions",
+        "inspect rendered desktop and mobile evidence in normal and reduced-motion modes",
+        "run focused checks before broad builds and use at most two focused repairs per baseline and hypothesis",
+        "never treat a build as proof of visual fidelity or grant production deployment or public publishing authority"
+      ],
+      "mode": "governed_local_execution"
+    }
+  ],
+  "portable_integrity": {
+    "schema_version": 1,
+    "algorithm": "sha256",
+    "protected_bundle": [
+      {
+        "path": ".agents/skills/teamstation-universal-agent-harness",
+        "kind": "directory",
+        "expected_sha256": "91b45bd70b76ba849dd50c0c6cad3fe224a9bcab00c236eb29ec535d8d5e41c5"
+      },
+      {
+        "path": ".agents/skills/mco-meta-harness",
+        "kind": "directory",
+        "expected_sha256": "d708f1f442db58d1f0df2445017a9370643423bc9a00b8f7b195ffe42b45e648"
+      },
+      {
+        "path": ".agents/skills/gauntlet-loop",
+        "kind": "directory",
+        "expected_sha256": "65ad328e0218d1a993d5637c7f1291213d740b1ffc2271bcef9769cd4fe4d4e4"
+      },
+      {
+        "path": ".agents/skills/teamstation-web-experience-harness",
+        "kind": "directory",
+        "expected_sha256": "9e2fed515bcdb7086d8130a7c6a3dcc35d0d55d8f08b31ba55ade8f624748b32"
+      },
+      {
+        "path": ".agents/skills/teamstation-voice-prosthetic",
+        "kind": "directory",
+        "expected_sha256": "538273d81bc6196c0153ff6826a871c16e645c1cf28307ced2fa457ad02c1465"
+      },
+      {
+        "path": "docs/teamstation-agent-core/meta-harness",
+        "kind": "directory",
+        "expected_sha256": "85b1ef648c382e3942ccfc23c24d02d50d261d86899a3d3ff12d36b8cf8b5cea"
+      }
+    ]
+  },
+  "mcp_servers": [
+    {
+      "name": "teamstation_brain",
+      "path": "teamstation-brain-mcp",
+      "runner": "teamstation-brain-mcp/scripts/run_mcp.sh",
+      "role": "source-backed company knowledge, OKF evidence, explicit ontology resources, validated semantic projection, claim support, and graph traversal",
+      "tools": [
+        "get_agent_core_context",
+        "get_mco_meta_harness_context",
+        "validate_mco_task_contract",
+        "get_gauntlet_loop_context",
+        "evaluate_gauntlet_run",
+        "get_resource_stewardship_context",
+        "validate_resource_stewardship_receipt",
+        "get_resource_governance_runtime_context",
+        "validate_resource_reconciliation_receipt",
+        "get_website_experience_context",
+        "validate_website_experience_plan",
+        "validate_website_experience_result",
+        "plan_agentic_squad",
+        "plan_swarm_batch",
+        "validate_agentic_squad_plan",
+        "validate_agentic_squad_result",
+        "get_daren_control_plane_status",
+        "reconcile_daren_outreach_state",
+        "evaluate_daren_outbound_boundary",
+        "claim_daren_action",
+        "classify_voice_prosthetic_route",
+        "validate_voice_prosthetic_delivery",
+        "get_voice_prosthetic_instructions",
+        "get_linkedin_sales_guidelines",
+        "get_teamstation_ai_context_instructions",
+        "explain_teamstation_nearshore_operating_system",
+        "explain_nearshore_control_plane",
+        "explain_axiom_cortex_public_method",
+        "explain_nebula_talent_graph",
+        "build_nearshore_engineering_team",
+        "search_company_knowledge",
+        "get_company_source",
+        "summarize_company_area",
+        "record_decision",
+        "refresh_index_cache",
+        "check_claim_support",
+        "check_google_drive_claim_support",
+        "search_ontology",
+        "get_ontology_entity",
+        "traverse_ontology",
+        "get_axiom_formula_graph_summary",
+        "get_axiom_formula_node",
+        "search_axiom_formula_graph",
+        "traverse_axiom_formula_graph",
+        "validate_axiom_formula_graph",
+        "search_okf_memory",
+        "traverse_okf_graph"
+      ],
+      "resources": [
+        "voice://prosthetic/agent-instructions",
+        "teamstation://agent-core/resource-stewardship",
+        "teamstation://agent-core/resource-stewardship/schema",
+        "teamstation://resource-governance/runtime-lifecycle/v2",
+        "teamstation://resource-governance/runtime-lifecycle/v2/contract",
+        "teamstation://resource-governance/runtime-lifecycle/v2/schema",
+        "teamstation://agent-core/website-experience",
+        "teamstation://agent-core/website-experience/schemas/plan",
+        "teamstation://agent-core/website-experience/schemas/result",
+        "teamstation://agent-core/agentic-squad",
+        "teamstation://agent-core/agentic-squad/schemas/plan",
+        "teamstation://agent-core/agentic-squad/schemas/result",
+        "teamstation://agent-core/swarm-routing",
+        "teamstation://ontology/contract",
+        "teamstation://ontology/projection/summary",
+        "teamstation://axiom-cortex/formula-graph/summary",
+        "teamstation://ontology/entities/{entity_id}"
+      ],
+      "prompts": [
+        "teamstation_voice_prosthetic_execution",
+        "teamstation_resource_stewardship_execution",
+        "teamstation_website_experience_execution",
+        "teamstation_agentic_squad_execution",
+        "teamstation_swarm_execution"
+      ]
+    },
+    {
+      "name": "teamstation_signals",
+      "path": "teamstation-signals-mcp",
+      "runner": "teamstation-signals-mcp/scripts/run_mcp.sh",
+      "role": "market signals, competitor claims, buyer pains, positioning inputs",
+      "tools": [
+        "list_signal_sources",
+        "draft_research_plan",
+        "record_market_signal",
+        "search_market_signals",
+        "summarize_market_signals",
+        "export_signal_report"
+      ],
+      "resources": [],
+      "prompts": []
+    },
+    {
+      "name": "teamstation_observability",
+      "path": "teamstation-observability-mcp",
+      "runner": "teamstation-observability-mcp/scripts/run_mcp.sh",
+      "role": "run memory, cognitive event consolidation, validation events, artifact tracking, source freshness",
+      "tools": [
+        "record_agent_run",
+        "update_agent_run",
+        "record_validation_event",
+        "record_source_freshness",
+        "record_artifact",
+        "record_llm_feedback_evaluation",
+        "record_self_learning_event",
+        "record_evidence",
+        "record_claim",
+        "record_decision",
+        "import_llm_feedback_report",
+        "check_cloudflare_ai_search_mcp",
+        "search_agent_runs",
+        "search_artifacts",
+        "search_llm_feedback",
+        "search_self_learning_events",
+        "search_evidence",
+        "search_claims",
+        "search_decisions",
+        "validate_source_policy",
+        "list_project_learning",
+        "generate_project_guardrails",
+        "summarize_agent_runs",
+        "summarize_artifacts",
+        "summarize_llm_feedback",
+        "summarize_self_learning_events",
+        "list_stale_sources",
+        "export_observability_report",
+        "store_memory",
+        "retrieve_context",
+        "merge_memory",
+        "forget_memory",
+        "create_node",
+        "connect_nodes",
+        "find_relationships",
+        "detect_patterns",
+        "generate_hypothesis",
+        "evaluate_experiment",
+        "calculate_confidence",
+        "get_daily_cognitive_program",
+        "run_cognitive_sleep_cycle"
+      ],
+      "resources": [
+        "teamstation://learning/schema",
+        "teamstation://learning/source-policy",
+        "teamstation://learning/projects",
+        "teamstation://learning/projects/{project_id}",
+        "teamstation://learning/projects/{project_id}/packet",
+        "teamstation://learning/projects/{project_id}/guardrails"
+      ],
+      "prompts": [
+        "learning_pre_edit_context_check",
+        "learning_source_grading",
+        "teamstation_website_learning_loop",
+        "learning_failure_postmortem"
+      ]
+    },
+    {
+      "name": "teamstation_delivery",
+      "path": "teamstation-delivery-mcp",
+      "runner": "teamstation-delivery-mcp/scripts/run_mcp.sh",
+      "role": "trusted-local synthetic delivery intelligence, dry-run workflow state, risk review, and weekly report drafting without external sends",
+      "tools": [
+        "get_delivery_system_status",
+        "list_engineers",
+        "add_engineer",
+        "update_engineer_assignment",
+        "deactivate_engineer",
+        "create_weekly_campaign",
+        "get_weekly_campaign_status",
+        "record_response_status",
+        "list_missing_responses",
+        "list_delivery_risks",
+        "create_intervention",
+        "generate_weekly_delivery_report"
+      ],
+      "resources": [],
+      "prompts": []
+    }
+  ],
+  "setup_commands": [
+    "python3 teamstation-brain-mcp/scripts/bootstrap_github_sources.py",
+    "python3 teamstation-brain-mcp/scripts/bootstrap_github_sources.py --execute",
+    "python3 teamstation-brain-mcp/scripts/verify_github_source_registry.py",
+    "python3 scripts/install_codex_mcp_config.py --output .codex/config.toml --force",
+    "teamstation-brain-mcp/scripts/setup_runtime.sh",
+    "teamstation-signals-mcp/scripts/setup_runtime.sh",
+    "teamstation-observability-mcp/scripts/setup_runtime.sh",
+    "teamstation-delivery-mcp/scripts/setup_runtime.sh",
+    "python3 scripts/rollout_teamstation_agent_harness.py --dry-run",
+    "python3 scripts/verify_teamstation_agent_core.py"
+  ],
+  "memory_refresh_command": "teamstation-brain-mcp/.venv/bin/python teamstation-brain-mcp/scripts/refresh_google_drive_memory.py",
+  "resource_stewardship": {
+    "source_doc": "docs/teamstation-agent-core/resource-stewardship-harness-policy.md",
+    "resource_uri": "teamstation://agent-core/resource-stewardship",
+    "policy_id": "teamstation.agent_core.resource_stewardship",
+    "version": "1.0.0",
+    "expected_sha256": "d4cc8831f305d64f462483568820f07747e9687ac32c8ecd765b090822edd067",
+    "status": "active",
+    "sensitivity": "internal",
+    "activation": "always_on_for_browser_use",
+    "context_tool": "get_resource_stewardship_context",
+    "receipt_validator_tool": "validate_resource_stewardship_receipt",
+    "execution_prompt": "teamstation_resource_stewardship_execution",
+    "execution_phrase_header": "TEAMSTATION RESOURCE STEWARDSHIP EXECUTION",
+    "schemas": {
+      "receipt": {
+        "path": ".agents/skills/teamstation-universal-agent-harness/references/resource-stewardship-receipt.schema.json",
+        "resource_uri": "teamstation://agent-core/resource-stewardship/schema",
+        "expected_sha256": "889d8e06d925f5a62afa4757a89860c7156ec6d689877f6ef712828c8442e15a"
+      }
+    },
+    "limits": {
+      "default_concurrent_agent_owned_tabs": 1,
+      "maximum_concurrent_agent_owned_tabs": 2,
+      "maximum_retained_user_handoff_tabs": 1,
+      "maximum_focused_cleanup_repairs": 1
+    },
+    "ownership_rule": "Close only the exact stable tab handles returned by creation calls made by the current agent for the current task. A before-and-after inventory difference is never ownership proof.",
+    "protected_resource_rule": "Never automatically close pre-existing, user-opened, claimed, reused, pinned, other-agent, shared, unknown-ownership, unsaved, beforeunload, upload, download, authentication, CAPTCHA, payment, submission, pending-side-effect, unfinished-workflow, handoff, or deliverable tabs.",
+    "verification_rule": "After closing a task-owned tab, obtain a fresh inventory and verify that exact created ID is absent. Structural caller-receipt validation never proves the host action occurred.",
+    "authority_rule": "This policy governs local resource acquisition and cleanup. It grants no external-action authority and makes no measured RAM, energy, battery-life, laptop-life, thermal, swap, or crash-prevention claim without separate host telemetry.",
+    "ontology_mapping": {
+      "document": "source_document",
+      "policy": "instruction",
+      "harness": "harness",
+      "receipt_contract": "validation",
+      "governance_statements": "governance_rule",
+      "resource_lifecycle_concepts": "topic"
+    },
+    "learning_rule": "A run may produce private cleanup evidence and a governed learning candidate only. It cannot silently change ownership rules, budgets, protected states, or host capabilities."
+  },
+  "resource_governance_runtime": {
+    "source_doc": "docs/teamstation-agent-core/resource-governance-runtime-addendum.md",
+    "resource_uri": "teamstation://resource-governance/runtime-lifecycle/v2",
+    "policy_id": "teamstation.agent_core.resource_governance_runtime",
+    "version": "2.0.0",
+    "expected_sha256": "c1d6dccbe8baf0aaa5e51b1cc3d21f3f6219d06d70ba8c2878cc477f62691e20",
+    "status": "PROPOSED",
+    "rollout_stage": "POLICY_WRITTEN",
+    "runtime_enforced": false,
+    "sensitivity": "internal",
+    "machine_profile": "MAC_36_GB",
+    "extends": {
+      "policy_id": "teamstation.agent_core.resource_stewardship",
+      "policy_version": "1.0.0",
+      "competing_installed_policy": false
+    },
+    "context_tool": "get_resource_governance_runtime_context",
+    "receipt_validator_tool": "validate_resource_reconciliation_receipt",
+    "artifacts": {
+      "contract": {
+        "path": ".agents/skills/teamstation-universal-agent-harness/references/resource-governance-runtime-contract.json",
+        "resource_uri": "teamstation://resource-governance/runtime-lifecycle/v2/contract",
+        "expected_sha256": "d288d7b0bdea103cae20f145abc39b1ac59b4f7e09d7f5c1147e73c8eba2b576"
+      },
+      "receipt_schema": {
+        "path": ".agents/skills/teamstation-universal-agent-harness/references/resource-reconciliation-receipt.schema.json",
+        "resource_uri": "teamstation://resource-governance/runtime-lifecycle/v2/schema",
+        "expected_sha256": "1bb6c4040771ab76cc382c9dc30772c8a5935b761086f318ff964336cabdffae"
+      }
+    },
+    "mcp_surfaces": {
+      "resources": [
+        "teamstation://resource-governance/runtime-lifecycle/v2",
+        "teamstation://resource-governance/runtime-lifecycle/v2/contract",
+        "teamstation://resource-governance/runtime-lifecycle/v2/schema"
+      ],
+      "tools": [
+        "get_resource_governance_runtime_context",
+        "validate_resource_reconciliation_receipt"
+      ],
+      "prompts": []
+    },
+    "reserved_host_tools": [
+      "resource_preflight",
+      "resource_register",
+      "resource_heartbeat",
+      "resource_release",
+      "resource_reconcile",
+      "resource_pressure",
+      "resource_receipt"
+    ],
+    "active_fallback": {
+      "maximum_active_agents_including_controller": 2,
+      "maximum_nested_dispatch": 0,
+      "maximum_browser_custodians": 1,
+      "maximum_agent_owned_sidecar_tabs": 1,
+      "maximum_task_owned_previews": 1,
+      "verifier_mode": "sequential_replaces_released_specialist",
+      "final_reconciliation": "manual"
+    },
+    "host_boundary": {
+      "host_minted_leases_available": false,
+      "lifecycle_hooks_available": false,
+      "pressure_telemetry_available": false,
+      "exact_runtime_teardown_available": false,
+      "orphan_reconciliation_available": false,
+      "authoritative_host_receipts_available": false,
+      "caller_receipt_authoritative_execution_evidence": false,
+      "runtime_cleanup_verified": false,
+      "runtime_resource_gate": "UNVERIFIED"
+    },
+    "mco_integration": {
+      "resource_plan_schema_required": false,
+      "reason": "Stage-0 static integration preserves the current MCO task contract"
+    },
+    "gauntlet_integration": {
+      "runtime_resource_gate_verified": false,
+      "static_contract_checks_only": true
+    },
+    "ontology_candidate_source": {
+      "path": "docs/teamstation-agent-core/resource-governance-ontology-candidates.md",
+      "statement_count": 14,
+      "status": "candidate",
+      "projection_applied": false,
+      "okf_promoted": false,
+      "github_main_provenance": false
+    },
+    "authority_rule": "Stage 0 publishes static policy and structural validation only. It cannot mint leases, close resources, stop processes, sample pressure, attest host events, or grant an external action.",
+    "compatibility_rule": "Resource Stewardship v1.0.0 remains active. Its two-tab compatibility ceiling remains valid, while the stricter one-tab v2 fallback controls unverified runtime use."
+  },
+  "agentic_squad": {
+    "source_doc": "docs/teamstation-agent-core/agentic-squad-policy.md",
+    "resource_uri": "teamstation://agent-core/agentic-squad",
+    "policy_id": "teamstation.agent_core.agentic_squad",
+    "version": "1.0.0",
+    "expected_sha256": "e209dcc70e230c7c8c41d5953579b5503a47cababda07d4cf6b1312ae0d453eb",
+    "status": "active",
+    "sensitivity": "internal",
+    "activation": "authorized_delegation_only",
+    "planner_tool": "plan_agentic_squad",
+    "plan_validator_tool": "validate_agentic_squad_plan",
+    "result_validator_tool": "validate_agentic_squad_result",
+    "execution_prompt": "teamstation_agentic_squad_execution",
+    "execution_phrase_header": "TEAMSTATION GOVERNED AGENTIC SQUAD EXECUTION",
+    "authorization_rule": "The policy and planner route delegated work only after the user or governing instructions authorize delegation for the exact objective. They never grant permission by themselves.",
+    "dispatch_rule": "The planner returns a non-dispatchable template whenever specialists or a verifier are selected. The controller must fill objective-specific capabilities, sources, artifact scope, write paths, and acceptance checks, then validate the finalized plan before host dispatch.",
+    "schemas": {
+      "plan": {
+        "path": "docs/teamstation-agent-core/meta-harness/schemas/agentic-squad-plan.schema.json",
+        "expected_sha256": "668411f48219cb6e37c03d5e0bc449ab953674a421e5ba139f01f1ad20b38ed3"
+      },
+      "result": {
+        "path": "docs/teamstation-agent-core/meta-harness/schemas/agentic-squad-result.schema.json",
+        "expected_sha256": "0691713e89e54e3c56182a20120589eea3993c2991ec0fbb7788e59894ef0fdf"
+      }
+    },
+    "capability_tiers": {
+      "economy": "low reasoning for deterministic retrieval, inventory, formatting, and simple transforms",
+      "standard": "medium reasoning for normal implementation and synthesis",
+      "deep": "high reasoning for ambiguous cross-source analysis, debugging, architecture, and ontology work",
+      "frontier": "high or xhigh reasoning for science, security, privacy, production review, consequential decisions, and independent verification"
+    },
+    "limits": {
+      "controller_count": 1,
+      "max_specialists": 2,
+      "max_parallel_non_controller_branches": 3,
+      "stage_zero_resource_fallback_max_active_agents_including_controller": 2,
+      "stage_zero_resource_fallback_nested_dispatch": 0,
+      "stage_zero_resource_fallback_verifier_mode": "sequential_replaces_released_specialist",
+      "max_focused_repairs": 2,
+      "max_source_excerpts_per_worker": 10
+    },
+    "compatibility": {
+      "resource_alias": "teamstation://agent-core/swarm-routing",
+      "prompt_alias": "teamstation_swarm_execution",
+      "legacy_policy_id": "teamstation.agent_core.swarm_routing",
+      "legacy_policy_version": "1.2.0"
+    },
+    "ontology_mapping": {
+      "document": "source_document",
+      "policy": "instruction",
+      "router": "harness",
+      "plan_and_result_contracts": "validation",
+      "governance_statements": "governance_rule",
+      "routing_and_verification_concepts": "topic"
+    },
+    "learning_rule": "A run may create a governed candidate only. One successful run cannot silently change policy, memory, workflow, or model choice."
+  },
+  "website_experience": {
+    "source_doc": "docs/teamstation-agent-core/website-experience-policy.md",
+    "skill_path": ".agents/skills/teamstation-web-experience-harness/SKILL.md",
+    "resource_uri": "teamstation://agent-core/website-experience",
+    "policy_id": "teamstation.agent_core.website_experience",
+    "version": "1.0.0",
+    "expected_sha256": "c526b8aa6fe30327abd67327ccc45603d9db39d5b4f58c739d3507ad44500332",
+    "status": "active",
+    "sensitivity": "internal",
+    "mco_adapter": "software_engineering",
+    "context_tool": "get_website_experience_context",
+    "plan_validator_tool": "validate_website_experience_plan",
+    "result_validator_tool": "validate_website_experience_result",
+    "execution_prompt": "teamstation_website_experience_execution",
+    "execution_phrase_header": "TEAMSTATION GOVERNED WEBSITE EXPERIENCE EXECUTION",
+    "schemas": {
+      "plan": {
+        "path": ".agents/skills/teamstation-web-experience-harness/references/website-experience-plan.schema.json",
+        "expected_sha256": "0e5d70f3c32634fbb393676654bd4949f0dcc9b79e1013d2ae4aef7cee57ae6a"
+      },
+      "result": {
+        "path": ".agents/skills/teamstation-web-experience-harness/references/website-experience-result.schema.json",
+        "expected_sha256": "8446722dd8af881f483fb12800b8fe99ff663e988d67971bcd389f00f5206e39"
+      }
+    },
+    "design_source_modes": [
+      "approved_concept",
+      "existing_baseline",
+      "small_fix_waiver"
+    ],
+    "minimum_viewports": [1440, 1280, 1024, 768, 390],
+    "limits": {
+      "max_focused_repairs": 2,
+      "minimum_visual_comparison_points": 5
+    },
+    "authority_rule": "This policy governs bounded local website work. It never grants production deployment, public publishing, analytics, tracking, dependency, auth, form-data, protected-data, purchase, or material brand-change authority.",
+    "ontology_mapping": {
+      "document": "source_document",
+      "policy": "instruction",
+      "harness": "harness",
+      "plan_and_result_contracts": "validation",
+      "governance_statements": "governance_rule",
+      "experience_concepts": "topic"
+    },
+    "learning_rule": "A run may create evidence and a governed candidate only. It cannot silently change policy, permanent memory, design tokens, motion rules, or visual baselines."
+  },
+  "agent_swarm_routing": {
+    "source_doc": "docs/teamstation-agent-core/agent-swarm-routing-policy.md",
+    "resource_uri": "teamstation://agent-core/swarm-routing",
+    "policy_id": "teamstation.agent_core.swarm_routing",
+    "version": "1.2.0",
+    "expected_sha256": "9efceb70cad6d9ef87b42f9fecde59f59099e7ce8ff6a246a62c20f225492973",
+    "status": "active",
+    "sensitivity": "internal",
+    "activation": "authorized_delegation_only",
+    "execution_prompt": "teamstation_swarm_execution",
+    "execution_phrase_header": "TEAMSTATION GOVERNED SWARM EXECUTION",
+    "authorization_rule": "The policy routes delegated work only after the user or governing instructions authorize delegation. It never grants permission by itself.",
+    "capability_tiers": {
+      "economy": "gpt-5.6-terra with low reasoning for deterministic retrieval, inventory, formatting, and simple transforms",
+      "standard": "gpt-5.6-terra with medium reasoning for normal implementation and synthesis",
+      "deep": "gpt-5.6-terra with high reasoning for ambiguous cross-source analysis, debugging, and ontology work",
+      "frontier": "gpt-5.6-sol with high or xhigh reasoning for high-risk review, science, security, privacy, and independent verification"
+    },
+    "limits": {
+      "max_parallel_branches": 3,
+      "max_focused_repairs": 2,
+      "max_source_excerpts_per_worker": 10
+    },
+    "fallback": "Use the same controller, retrieval, work, second-pass verification, and writing roles sequentially only when independent verification is not a hard gate. Otherwise block.",
+    "verifier_semantics": {
+      "independent": "separate agent, model, or isolated context with independent evidence retrieval",
+      "same_agent": "second_pass_verification; never satisfies a high-risk independence hard gate"
+    },
+    "learning_rule": "Run evidence may create a candidate proposal. One successful run cannot silently change permanent policy."
+  },
+  "ontology_contract": {
+    "architecture": "approved sources -> OKF evidence records -> explicit versioned ontology -> validated semantic projection -> MCP resources and tools",
+    "ontology_id": "teamstation_agent_core_ontology",
+    "ontology_version": "1.3.0",
+    "instance_path": "teamstation-brain-mcp/ontology/teamstation-cognitive-ontology.v1.json",
+    "schema_path": "teamstation-brain-mcp/ontology/teamstation-cognitive-ontology.schema.json",
+    "mapping_path": "teamstation-brain-mcp/ontology/okf-mapping.v1.json",
+    "projection_path": "teamstation-brain-mcp/data/google-drive/ontology/google-drive-ontology-projection.json",
+    "required_projection_provenance": [
+      "ontology id, version, and SHA-256",
+      "OKF mapping id, version, and SHA-256",
+      "OKF source path and SHA-256",
+      "validation status",
+      "projection timestamp"
+    ],
+    "compatibility_tools": [
+      "search_okf_memory",
+      "traverse_okf_graph"
+    ],
+    "semantic_tools": [
+      "search_ontology",
+      "get_ontology_entity",
+      "traverse_ontology"
+    ],
+    "rule": "OKF remains evidence. Facts map to candidate claims. Lexical edges remain candidates. Undefined types or relations fail closed."
+  },
+  "knowledge_coverage": {
+    "source_doc": "docs/teamstation-agent-core/knowledge-coverage-capability-science-methods-validation-2026-06-25.md",
+    "purpose": "Source-backed coverage for TeamStation AI capability, science, papers, methods, math, validations, product workflows, and agentic skill libraries.",
+    "local_namespaces": [
+      "company.agent_core",
+      "company.teamstation",
+      "company.methods",
+      "company.capabilities",
+      "company.workflow",
+      "company.nebula",
+      "company.axiom_cortex",
+      "company.deos",
+      "company.website",
+      "company.brand"
+    ],
+    "github_registry": "teamstation-brain-mcp/source.github.registry.json",
+    "github_policy": "Every accessible TeamStation GitHub repository is registered. Only authoritative and supporting source roots enter governed retrieval. Inventory-only repositories remain discoverable, excluded repositories never enter the brain, and source code is not indexed by default.",
+    "google_drive_registry": "teamstation-brain-mcp/source.google-drive.registry.json",
+    "google_drive_policy": "Approved Google Drive sources are normalized locally, converted into OKF evidence records, and projected through the committed ontology before semantic MCP exposure. Raw Drive exports and generated projections or caches are ignored by git.",
+    "agent_rule": "Use the validated ontology projection for meaning, inspect OKF for underlying evidence, then use company source search and claim support. If no source support exists, report the source gap."
+  },
+  "managed_engineering_seats_contract_sources": {
+    "source_doc": "docs/teamstation-agent-core/managed-engineering-seats-contract-source-map.md",
+    "policy_id": "teamstation.agent_core.managed_engineering_seats_contract_sources",
+    "version": "1.0.0",
+    "status": "active",
+    "sensitivity": "restricted",
+    "approval_basis": "user_provided_current_source",
+    "approved_at": "2026-08-20",
+    "source_policy": "Exact legal text remains in Google Drive. General GitHub and MCP retrieval retain only the restricted source lock, status, provenance, and usage boundaries.",
+    "msa": {
+      "source_id": "teamstation_managed_engineering_seats_msa_2026_current",
+      "google_drive_id": "1llN5B0QChzt7IiQdOV1pudERGa35yOj3KvP5JVCV4J4",
+      "drive_revision_id": "4",
+      "source_modified_at": "2026-08-20T20:30:13.321Z",
+      "content_sha256": "38755dd78740f866058b688be21411241a84b113683b6b6bfdd1fab7884bbb89",
+      "document_status": "latest_approved_working_template"
+    },
+    "sow": {
+      "source_id": "teamstation_managed_engineering_seats_sow_2026_current",
+      "google_drive_id": "1-ZoUojmW6vesw9oKoFmkOvD5k51VEPXGCDpWPnM0W7U",
+      "drive_revision_id": "11",
+      "source_modified_at": "2026-08-20T20:42:49.578Z",
+      "content_sha256": "1b27e92989a716816ff91fcda5484d9d078da6a0caa1e9f537ac73621bb96941",
+      "document_status": "latest_approved_working_draft",
+      "pending_work": [
+        "shorten_sow"
+      ]
+    },
+    "hard_boundaries": [
+      "retrieve the exact live document through the approved Google Drive connector before use",
+      "treat a revision or hash mismatch as a stale source lock",
+      "do not store raw legal text, signatures, customer details, or executed agreements in Git or general MCP retrieval",
+      "do not claim signed, executed, effective, customer-specific, enforceable, or legal-review status without separate evidence",
+      "require explicit approval before editing, sending, accepting, signing, or publishing legal language"
+    ]
+  },
+  "axiom_latam_evaluation_doctrine": {
+    "source_doc": "docs/teamstation-agent-core/axiom-cortex-latam-evaluation-doctrine.md",
+    "namespace": "company.axiom_cortex",
+    "sensitivity": "restricted",
+    "status": "founder_asserted_internal_doctrine",
+    "authority": "Lonnie McRorey, CEO and Founder of TeamStation AI",
+    "required_for": [
+      "Axiom Cortex evaluation work",
+      "LATAM population or transport validity work",
+      "L2 or ESL bias claims",
+      "candidate data governance",
+      "psychometric and human expert calibration",
+      "individualized candidate baselines",
+      "external assistance or AI use indicators",
+      "evaluation product competitor claims"
+    ],
+    "ontology_mapping": {
+      "document": "source_document",
+      "operating_doctrine": "instruction",
+      "hard_boundaries": "governance_rule",
+      "evidence_statements": "claim",
+      "benchmark_program": "validation",
+      "supporting_concepts": "topic"
+    },
+    "hard_boundaries": [
+      "no candidate level data in Git, general MCP retrieval, prompts, logs, examples, or generated knowledge artifacts",
+      "founder direction establishes operating intent but does not automatically validate scientific or competitor claims",
+      "benchmark claims stay limited to the exact tested products, versions, configurations, cohorts, dates, and metrics",
+      "external assistance inconsistency is a human review indicator, never proof of AI use",
+      "approved accommodations and assistive writing tools must not be treated as misconduct by default",
+      "LATAM validation does not automatically transfer to another population, language, country, job family, or jurisdiction"
+    ],
+    "retrieval_rule": "Load the doctrine first, use the validated ontology for meaning, inspect OKF evidence and direct sources for support, and fail closed on missing evidence or candidate data access."
+  },
+  "axiom_cortex_accuracy_upgrade": {
+    "source_doc": "docs/teamstation-agent-core/axiom-cortex-accuracy-upgrade-evidence-and-scoring-protocol.md",
+    "protocol_id": "teamstation.axiom_cortex.accuracy_upgrade",
+    "version": "1.1.0",
+    "namespace": "company.axiom_cortex",
+    "sensitivity": "restricted",
+    "status": "founder_asserted_controlled_validation",
+    "public_release": false,
+    "candidate_data_included": false,
+    "authority": "Lonnie McRorey, CEO and Founder of TeamStation AI",
+    "source_sha256": "8eb33682e81699cef8b87ea5efbc4976c2812a07d7f7d26e8a8142c070403039",
+    "implementation_repository": "TeamStationAIAxiomVertex/axiom-cortex-service",
+    "implementation_revision_reviewed": "d8ddaa148cb74a679e7df2010d3bd29817e8691a",
+    "implementation_validation": "partial",
+    "scientific_validation": "not_established",
+    "production_status": "unverified",
+    "release_approval": "not_recorded",
+    "system_service": {
+      "id": "axiom_cortex_evaluation_service",
+      "label": "Axiom Cortex Evaluation Service",
+      "ontology_class": "service",
+      "implementation_repository": "TeamStationAIAxiomVertex/axiom-cortex-service"
+    },
+    "architecture_components": [
+      {
+        "id": "role_blueprint_compiler",
+        "label": "Role Blueprint Compiler",
+        "ontology_class": "component",
+        "evidence_status": "target_control_unverified",
+        "output": "observable_job_criteria"
+      },
+      {
+        "id": "evidence_mapping_engine",
+        "label": "Evidence Mapping Engine",
+        "ontology_class": "component",
+        "evidence_status": "partial_strict_isolation_unverified",
+        "output": "question_scoped_evidence_map"
+      },
+      {
+        "id": "evidence_decision_layer",
+        "label": "Evidence Decision Layer",
+        "ontology_class": "component",
+        "evidence_status": "target_contract_unverified",
+        "output": "qualitative_evidence_record"
+      },
+      {
+        "id": "deterministic_scoring_kernel",
+        "label": "Deterministic Scoring Kernel",
+        "ontology_class": "component",
+        "evidence_status": "deterministic_foundation_partial",
+        "output": "deterministic_score_receipt"
+      },
+      {
+        "id": "repeatability_gate",
+        "label": "Repeatability Gate",
+        "ontology_class": "component",
+        "evidence_status": "target_acceptance_control_unverified",
+        "output": "repeatability_decision"
+      },
+      {
+        "id": "fairness_firewall",
+        "label": "Fairness Firewall",
+        "ontology_class": "component",
+        "evidence_status": "design_control_outcome_not_established",
+        "output": "fairness_validation_receipt"
+      },
+      {
+        "id": "result_lock",
+        "label": "Result Lock",
+        "ontology_class": "component",
+        "evidence_status": "hash_version_foundation_partial",
+        "output": "accepted_result_hash"
+      }
+    ],
+    "execution_sequence": [
+      "role_blueprint_compiler",
+      "evidence_mapping_engine",
+      "evidence_decision_layer",
+      "deterministic_scoring_kernel",
+      "repeatability_gate",
+      "fairness_firewall",
+      "result_lock"
+    ],
+    "required_for": [
+      "Axiom Cortex scoring architecture",
+      "evidence mapping and question isolation",
+      "repeatability and deterministic recalculation controls",
+      "fairness and language-form invariance controls",
+      "result locking and audit receipts",
+      "accuracy and release-status claims"
+    ],
+    "implemented_foundation": [
+      "deterministic same-input scoring",
+      "structured scoring contracts",
+      "versioned blueprint and artifact hashes",
+      "audit hash chain"
+    ],
+    "target_controls_not_yet_verified": [
+      "Role Blueprint criterion decomposition",
+      "qualitative-only Evidence Decision Layer",
+      "five-pass exact evidence agreement",
+      "one disputed-criteria review cycle",
+      "100 deterministic recalculations",
+      "accepted-result lock",
+      "strict same-question evidence isolation",
+      "required-evidence no-score behavior",
+      "Fairness Firewall outcome",
+      "ownership and unsafe-procedure caps",
+      "point-level evidence receipts"
+    ],
+    "ontology_mapping": {
+      "document": "source_document",
+      "protocol": "instruction",
+      "governance_and_release_boundaries": "governance_rule",
+      "architecture_and_performance_statements": "claim",
+      "system_service": "service",
+      "architecture_layers": "component",
+      "validation_status_records": "validation",
+      "remaining_work": "action",
+      "supporting_concepts": "topic"
+    },
+    "hard_boundaries": [
+      "load the restricted LATAM doctrine before this protocol",
+      "do not promote a target control to implemented without linked executable evidence",
+      "do not claim predictive validity, population fairness, legal compliance, production readiness, release approval, or autonomous hiring authority from this protocol",
+      "recommendation labels remain decision support requiring documented human review",
+      "no candidate records, transcripts, audio, scores, identifiers, formulas, weights, thresholds, prompts, or small-cell aggregates enter Git or general MCP retrieval",
+      "public language requires separate review and may not expose this restricted source"
+    ],
+    "retrieval_rule": "Load the LATAM doctrine first, retrieve this restricted protocol only within an authorized restricted boundary, inspect direct implementation and validation evidence, and keep unsupported controls as controlled-validation claims."
+  },
+  "teamstation_ai_context": {
+    "tool": "teamstation_brain.get_teamstation_ai_context_instructions",
+    "github_repo": "TeamStationAIAxiomVertex/TeamStation-AI",
+    "repo_prompt": "README_FOR_DAN_TEAMSTATION_AI_CONTEXT.md",
+    "mcp_project": "teamstation_ai",
+    "mcp_namespace": "company.teamstation",
+    "expected_local_checkout": "../TeamStation-AI",
+    "required_for_full_context": true,
+    "access_rule": "Dan needs access to both the MCP repo and TeamStation-AI. If TeamStation-AI is unavailable, report missing source access instead of guessing."
+  },
+  "dan_linkedin_sales_workflow": {
+    "tool": "teamstation_brain.get_linkedin_sales_guidelines",
+    "repo_prompt": "README_FOR_DAN_LINKEDIN_SALES.md",
+    "source_doc": "docs/teamstation-agent-core/dan-linkedin-sales-connection-guidelines-2026-06-25.md",
+    "mode": "assistive_human_in_the_loop",
+    "hard_rules": [
+      "human reviews and sends",
+      "do not automate LinkedIn",
+      "do not scrape or bypass LinkedIn controls",
+      "the LinkedIn people-search page is the potential client connection contact pool",
+      "research determines the next move",
+      "the connection request is the final artifact, never the first step",
+      "do not generate a message until executive, company mission, likely engineering challenge, TeamStation research alignment, and conversation value are known",
+      "draft one connection request under 300 characters, preferred 240 to 285",
+      "rank by DEOS alignment and executive research value",
+      "deep research only on the highest-ranked connectable executive after human approval",
+      "do not pitch, ask for demos, ask for meetings, mention staffing, mention recruiting, or mention nearshore"
+    ],
+    "execution_order": [
+      "read every visible executive",
+      "research every company",
+      "remove competitors",
+      "score DEOS alignment",
+      "rank by strategic fit",
+      "deep research only on the highest-ranked connectable executive after approval",
+      "generate one custom message",
+      "wait",
+      "repeat"
+    ],
+    "message_doctrine": {
+      "sender": "Dan, Boston based TeamStation cofounder and engineering executive",
+      "objective": "start a peer-level executive research conversation, not optimize for acceptance",
+      "core_thesis": "never research AI; research the science of engineering organizations; AI is context and engineering organizations are the research",
+      "research_question": "how do AI native SDLCs reshape engineering team topologies, operating models, and the mental models leaders use to build engineering organizations",
+      "voice": [
+        "write through the verified Voice Prosthetic Agent v1.1 contract",
+        "basic English",
+        "10 year old understands it",
+        "founder talking to founder",
+        "use contractions naturally",
+        "no consultant, SDR, recruiter, marketing, or corporate language"
+      ],
+      "template": [
+        "Hi {{first_name}},",
+        "{{research_context}}",
+        "{{company_mission_context}}",
+        "{{mission_research_intersection}}",
+        "{{curious_research_question}}",
+        "{{connection_purpose}}"
+      ],
+      "structure": [
+        "research context tied to engineering organizations",
+        "company mission context, not title-first personalization",
+        "why the company mission intersects with the research",
+        "curious research question",
+        "natural connection reason"
+      ],
+      "validation": [
+        "starts with first-name greeting",
+        "contains executive personalization",
+        "contains role-type relevance",
+        "contains company-specific operating context",
+        "personalizes to company mission, not title alone",
+        "contains TeamStation AI research/value-prop alignment without explaining TeamStation",
+        "contains team composition or engineering operating model relevance",
+        "contains Agentic Engineering Loop era relevance",
+        "starts with research into engineering organizations, not AI",
+        "uses basic English and sounds like Lonnie",
+        "contains critical thinking, judgment, governance, or decision quality relevance when supported by research",
+        "contains research context",
+        "contains open-ended discussion topic",
+        "contains connection purpose",
+        "less than 300 characters",
+        "no hyphens",
+        "no em dashes",
+        "no sales language",
+        "no TeamStation explanation",
+        "no DEOS explanation"
+      ],
+      "customization_guardrails": [
+        "personalize from company mission",
+        "do not open with Given your role, Given your experience, As CTO, or As VP Engineering",
+        "use mission-first openers such as Since you're building, Since your team is solving, Your company is pushing, Your company is rethinking, or Your platform sits right in the middle of",
+        "translate TeamStation AI value proposition into a research angle without naming TeamStation",
+        "connect to team composition, delivery governance, critical thinking, judgment, or decision quality",
+        "avoid generic AI transformation language"
+      ],
+      "question_examples": [
+        "What mental models break first?",
+        "What assumptions no longer work?",
+        "What team shapes emerge?",
+        "What parts of the SDLC change first?",
+        "How do engineering orgs stay aligned?",
+        "What becomes harder to govern?"
+      ],
+      "ending_options": [
+        "Thought we should connect.",
+        "Figured you'd have a good take.",
+        "Curious what you're seeing.",
+        "Been comparing notes with CTOs.",
+        "Trying to validate a research theory.",
+        "Thought it'd be good to compare notes."
+      ],
+      "success_test": "The message must make the executive think this person actually looked at what we are building. If changing the company name still works, changing the executive name still works, or it sounds like LinkedIn automation, fail."
+    }
+  },
+  "share_policy": {
+    "safe_to_commit": [
+      "MCP source code",
+      "registries",
+      "schemas",
+      "ontology contracts and mapping rules",
+      "skills",
+      "docs",
+      "guarded summaries after review",
+      "setup scripts"
+    ],
+    "ignored_by_default": [
+      "raw Google Drive exports",
+      "generated Brain cache",
+      "OKF JSONL and graph outputs",
+      "generated ontology projections",
+      "observability run logs",
+      "market signal logs",
+      "virtual environments"
+    ]
+  }
+}

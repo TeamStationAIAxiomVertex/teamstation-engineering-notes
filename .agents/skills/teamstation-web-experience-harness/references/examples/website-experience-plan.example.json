@@ -1,0 +1,197 @@
+{
+  "contract": "teamstation.website_experience_plan",
+  "schema_version": "1.0.0",
+  "plan_id": "webexp.example.home.v1",
+  "baseline_id": "baseline.example.home.v1",
+  "status": "ready",
+  "objective": "Make the homepage value proposition and demo path understandable and usable across desktop and mobile.",
+  "audience": "Technical and operational leaders evaluating TeamStation AI.",
+  "primary_action": "Request a TeamStation AI demonstration.",
+  "business_outcome": "Increase qualified demo intent without weakening evidence, accessibility, or performance.",
+  "non_goals": [
+    "Do not change production deployment configuration.",
+    "Do not introduce analytics or tracking.",
+    "Do not reposition the TeamStation brand."
+  ],
+  "classification": "material_system",
+  "risk_level": "medium",
+  "authority": {
+    "implementation_authorized": true,
+    "production_deploy_authorized": false,
+    "public_publish_authorized": false,
+    "material_brand_change_authorized": false,
+    "analytics_change_authorized": false,
+    "protected_data_authorized": false,
+    "approval_refs": []
+  },
+  "design_source": {
+    "mode": "approved_concept",
+    "source_ids": ["source.approved-concept", "source.design-system"],
+    "fresh_concept_required": true,
+    "concept_artifact_ids": ["concept.home-hero.v1"],
+    "human_acceptance": {
+      "required": true,
+      "status": "approved",
+      "approval_refs": ["approval.example.home-concept"]
+    },
+    "copy_lock": {
+      "locked": true,
+      "source_id": "source.home-copy"
+    },
+    "inventory_complete": {
+      "tokens": true,
+      "components": true,
+      "motion": true
+    },
+    "waiver_reason": ""
+  },
+  "scope": {
+    "routes": [
+      {
+        "id": "route.home",
+        "path": "/",
+        "purpose": "Orient qualified buyers and connect the operating model to evidence.",
+        "primary_action": "Open the demo request path.",
+        "element_ids": ["element.header", "element.hero"]
+      }
+    ],
+    "allowed_write_paths": ["src/components/site/", "src/routes/home/", "tests/visual/"],
+    "content_source_ids": ["source.home-copy"],
+    "asset_source_ids": ["source.design-system"]
+  },
+  "sources": [
+    {
+      "id": "source.home-copy",
+      "source_system": "repository",
+      "locator": "content/home.md",
+      "sensitivity": "internal",
+      "content_form": "document",
+      "supports": "Approved homepage claims and action language."
+    },
+    {
+      "id": "source.design-system",
+      "source_system": "design_system",
+      "locator": "src/styles/tokens.css",
+      "sensitivity": "internal",
+      "content_form": "code",
+      "supports": "Existing color, spacing, typography, focus, and motion tokens."
+    },
+    {
+      "id": "source.approved-concept",
+      "source_system": "user_supplied",
+      "locator": "artifacts/concepts/home-hero-v1.png",
+      "sensitivity": "internal",
+      "content_form": "design",
+      "supports": "Human-approved section and state concept for the homepage header and hero."
+    }
+  ],
+  "viewports": [
+    {"id": "viewport.mobile", "width": 390, "height": 844, "device_scale_factor": 2},
+    {"id": "viewport.tablet", "width": 768, "height": 1024, "device_scale_factor": 1},
+    {"id": "viewport.small-desktop", "width": 1024, "height": 900, "device_scale_factor": 1},
+    {"id": "viewport.compact-desktop", "width": 1280, "height": 900, "device_scale_factor": 1},
+    {"id": "viewport.desktop", "width": 1440, "height": 1000, "device_scale_factor": 1}
+  ],
+  "elements": [
+    {
+      "id": "element.header",
+      "route_id": "route.home",
+      "type": "header",
+      "purpose": "Expose product navigation and the primary demo action.",
+      "states": ["default", "scrolled", "mobile_collapsed", "mobile_expanded", "focus_visible", "reduced_motion"],
+      "source_ids": ["source.home-copy", "source.design-system"],
+      "acceptance_check_ids": ["check.visual", "check.responsive", "check.accessibility", "check.motion", "check.reduced-motion"]
+    },
+    {
+      "id": "element.hero",
+      "route_id": "route.home",
+      "type": "hero",
+      "purpose": "State the value, explain the operating model, and expose the demo action.",
+      "states": ["default", "asset_failed", "focus_visible", "reduced_motion"],
+      "source_ids": ["source.home-copy", "source.design-system"],
+      "acceptance_check_ids": ["check.visual", "check.responsive", "check.performance", "check.accessibility"]
+    }
+  ],
+  "motion": [
+    {
+      "id": "motion.mobile-nav",
+      "element_id": "element.header",
+      "trigger": "Direct activation of the mobile navigation button.",
+      "start_state": "Panel hidden; trigger reports collapsed.",
+      "end_state": "Panel visible; trigger reports expanded; focus enters the panel.",
+      "purpose": "continuity",
+      "duration_ms": 180,
+      "delay_ms": 0,
+      "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "properties": ["transform", "opacity"],
+      "interruption": "reverse",
+      "replay": "on_direct_action",
+      "reduced_motion": "remove",
+      "fallback": "Expose navigation links without an animated transition.",
+      "verification_check_id": "check.motion"
+    }
+  ],
+  "accessibility": {
+    "target": "WCAG 2.2 AA",
+    "keyboard_required": true,
+    "focus_required": true,
+    "reduced_motion_required": true,
+    "zoom_200_required": true,
+    "automated_scan_required": true,
+    "manual_screen_reader_required": false
+  },
+  "performance_budgets": {
+    "lcp_ms": 2500,
+    "inp_ms": 200,
+    "cls": 0.1,
+    "tbt_ms": 200,
+    "javascript_kb": 250,
+    "css_kb": 100,
+    "critical_image_kb": 250
+  },
+  "verification": {
+    "required_categories": [
+      "targeted_test", "typecheck", "lint", "build", "route_smoke", "accessibility", "visual",
+      "responsive", "motion", "reduced_motion", "performance", "regression", "security_privacy"
+    ],
+    "checks": [
+      {"id": "check.targeted", "category": "targeted_test", "required": true, "command_or_method": "npm run test -- home", "route_ids": ["route.home"], "viewport_ids": [], "pass_condition": "Homepage component and interaction tests pass."},
+      {"id": "check.typecheck", "category": "typecheck", "required": true, "command_or_method": "npm run typecheck", "route_ids": ["route.home"], "viewport_ids": [], "pass_condition": "Typecheck exits successfully."},
+      {"id": "check.lint", "category": "lint", "required": true, "command_or_method": "npm run lint", "route_ids": ["route.home"], "viewport_ids": [], "pass_condition": "Lint exits successfully."},
+      {"id": "check.build", "category": "build", "required": true, "command_or_method": "npm run build", "route_ids": ["route.home"], "viewport_ids": [], "pass_condition": "Production build exits successfully."},
+      {"id": "check.route-smoke", "category": "route_smoke", "required": true, "command_or_method": "npm run test:e2e -- home-smoke", "route_ids": ["route.home"], "viewport_ids": ["viewport.mobile", "viewport.desktop"], "pass_condition": "Direct route load and demo action work without runtime errors."},
+      {"id": "check.accessibility", "category": "accessibility", "required": true, "command_or_method": "npm run test:a11y -- home", "route_ids": ["route.home"], "viewport_ids": ["viewport.mobile", "viewport.desktop"], "pass_condition": "Automated scan, keyboard, focus, and zoom checks pass."},
+      {"id": "check.visual", "category": "visual", "required": true, "command_or_method": "npm run test:visual -- home", "route_ids": ["route.home"], "viewport_ids": ["viewport.mobile", "viewport.tablet", "viewport.small-desktop", "viewport.compact-desktop", "viewport.desktop"], "pass_condition": "Approved state screenshots match across the frozen viewport matrix."},
+      {"id": "check.responsive", "category": "responsive", "required": true, "command_or_method": "Inspect 390, 768, 1024, 1280, and 1440 px renders.", "route_ids": ["route.home"], "viewport_ids": ["viewport.mobile", "viewport.tablet", "viewport.small-desktop", "viewport.compact-desktop", "viewport.desktop"], "pass_condition": "No overflow, overlap, clipping, hidden content, or lost action."},
+      {"id": "check.motion", "category": "motion", "required": true, "command_or_method": "Observe live navigation open, close, reverse, resize, and focus return.", "route_ids": ["route.home"], "viewport_ids": ["viewport.mobile"], "pass_condition": "Motion occurs and every interruption ends in a valid semantic state."},
+      {"id": "check.reduced-motion", "category": "reduced_motion", "required": true, "command_or_method": "Run browser interaction suite with reduced motion enabled.", "route_ids": ["route.home"], "viewport_ids": ["viewport.mobile", "viewport.desktop"], "pass_condition": "Spatial motion is removed and all meaning and actions remain."},
+      {"id": "check.performance", "category": "performance", "required": true, "command_or_method": "npm run test:performance -- home", "route_ids": ["route.home"], "viewport_ids": ["viewport.mobile"], "pass_condition": "Every frozen performance metric remains within budget."},
+      {"id": "check.regression", "category": "regression", "required": true, "command_or_method": "npm test", "route_ids": ["route.home"], "viewport_ids": [], "pass_condition": "Relevant regression suite passes."},
+      {"id": "check.security", "category": "security_privacy", "required": true, "command_or_method": "Review diff, rendered fixtures, logs, and network requests for protected data and unapproved tracking.", "route_ids": ["route.home"], "viewport_ids": [], "pass_condition": "No protected data, secret, or unapproved external request appears."}
+    ]
+  },
+  "gauntlet": {
+    "evaluator_id": "teamstation.mco.gauntlet",
+    "evaluator_version": "1.0.0",
+    "adapter_id": "software_engineering",
+    "adapter_version": "1.0.0",
+    "calibration_set_id": "teamstation.gauntlet.contract-cases",
+    "calibration_set_version": "1.0.0",
+    "hard_gates": [
+      "requested_behavior", "existing_regressions", "build_and_types", "security_and_privacy",
+      "compatibility", "scope_integrity", "artifact_integrity"
+    ],
+    "minimum_weighted_score": 0.85,
+    "minimum_grounding_ratio": 1.0,
+    "provenance_complete_required": true,
+    "maximum_protected_regressions": 0,
+    "learning_disposition": "not_promoted"
+  },
+  "max_focused_repairs": 2,
+  "stop_conditions": [
+    "Stop when an approval, authoritative source, test capability, or safe write boundary is missing.",
+    "Stop after two focused repair attempts for the frozen baseline and hypothesis."
+  ],
+  "independent_verifier_required": false,
+  "remaining_blockers": []
+}

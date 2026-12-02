@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://teamstation.dev/schemas/website-experience-result.schema.json",
+  "title": "TeamStation Website Experience Result Receipt",
+  "description": "Portable evidence receipt for a governed TeamStation website experience implementation or repair.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "schema_version",
+    "receipt_id",
+    "plan_id",
+    "baseline_id",
+    "terminal_status",
+    "summary",
+    "changed_files",
+    "rendered_routes",
+    "checks",
+    "evidence",
+    "performance",
+    "accessibility",
+    "motion",
+    "visual_fidelity",
+    "failures",
+    "repairs",
+    "remaining_risks",
+    "approvals_consumed",
+    "side_effects",
+    "gauntlet"
+  ],
+  "properties": {
+    "contract": {
+      "const": "teamstation.website_experience_result"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "receipt_id": {
+      "$ref": "#/$defs/stable_id"
+    },
+    "plan_id": {
+      "$ref": "#/$defs/stable_id"
+    },
+    "baseline_id": {
+      "$ref": "#/$defs/stable_id"
+    },
+    "terminal_status": {
+      "enum": ["COMPLETE", "PARTIAL", "BLOCKED", "FAILED"]
+    },
+    "summary": {
+      "$ref": "#/$defs/nonempty_string"
+    },
+    "changed_files": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/safe_relative_path"
+      }
+    },
+    "rendered_routes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rendered_route"
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/check_result"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "performance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "environment", "sample_count", "metrics", "evidence_ids"],
+      "properties": {
+        "status": {"$ref": "#/$defs/check_status"},
+        "environment": {"$ref": "#/$defs/nonempty_string"},
+        "sample_count": {"type": "integer", "minimum": 0, "maximum": 1000},
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lcp_ms", "inp_ms", "cls", "tbt_ms", "javascript_kb", "css_kb", "critical_image_kb"],
+          "properties": {
+            "lcp_ms": {"$ref": "#/$defs/metric"},
+            "inp_ms": {"$ref": "#/$defs/metric"},
+            "cls": {"$ref": "#/$defs/metric"},
+            "tbt_ms": {"$ref": "#/$defs/metric"},
+            "javascript_kb": {"$ref": "#/$defs/metric"},
+            "css_kb": {"$ref": "#/$defs/metric"},
+            "critical_image_kb": {"$ref": "#/$defs/metric"}
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status", "target", "automated_violations", "keyboard_passed", "focus_passed",
+        "zoom_200_passed", "screen_reader_status", "evidence_ids"
+      ],
+      "properties": {
+        "status": {"$ref": "#/$defs/check_status"},
+        "target": {"enum": ["WCAG 2.2 AA", "WCAG 2.2 AAA"]},
+        "automated_violations": {"type": "integer", "minimum": 0},
+        "keyboard_passed": {"type": "boolean"},
+        "focus_passed": {"type": "boolean"},
+        "zoom_200_passed": {"type": "boolean"},
+        "screen_reader_status": {"enum": ["passed", "failed", "blocked", "not_required"]},
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status", "live_motion_observed", "reduced_motion_passed", "interruption_passed",
+        "global_kill_switch_detected", "noop_primitive_count", "ungated_infinite_motion_count",
+        "invalid_state_count", "evidence_ids"
+      ],
+      "properties": {
+        "status": {"$ref": "#/$defs/check_status"},
+        "live_motion_observed": {"type": "boolean"},
+        "reduced_motion_passed": {"type": "boolean"},
+        "interruption_passed": {"type": "boolean"},
+        "global_kill_switch_detected": {"type": "boolean"},
+        "noop_primitive_count": {"type": "integer", "minimum": 0},
+        "ungated_infinite_motion_count": {"type": "integer", "minimum": 0},
+        "invalid_state_count": {"type": "integer", "minimum": 0},
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        }
+      }
+    },
+    "visual_fidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status", "design_source_mode", "latest_rendered_artifacts_inspected", "build_only_evidence",
+        "desktop_screenshot_evidence_ids", "mobile_screenshot_evidence_ids", "normal_motion_evidence_ids",
+        "reduced_motion_evidence_ids", "above_fold_copy_diff_evidence_id", "comparison_points", "human_acceptance"
+      ],
+      "properties": {
+        "status": {"$ref": "#/$defs/check_status"},
+        "design_source_mode": {"enum": ["approved_concept", "existing_baseline", "small_fix_waiver"]},
+        "latest_rendered_artifacts_inspected": {"type": "boolean"},
+        "build_only_evidence": {"const": false},
+        "desktop_screenshot_evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        },
+        "mobile_screenshot_evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        },
+        "normal_motion_evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        },
+        "reduced_motion_evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        },
+        "above_fold_copy_diff_evidence_id": {"$ref": "#/$defs/stable_id"},
+        "comparison_points": {
+          "type": "array",
+          "minItems": 5,
+          "items": {"$ref": "#/$defs/comparison_point"}
+        },
+        "human_acceptance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "status", "approval_refs"],
+          "properties": {
+            "required": {"type": "boolean"},
+            "status": {"enum": ["not_required", "pending", "approved", "rejected"]},
+            "approval_refs": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {"$ref": "#/$defs/nonempty_string"}
+            }
+          }
+        }
+      }
+    },
+    "failures": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/nonempty_string"}
+    },
+    "repairs": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["attempt", "failed_gate", "mechanism", "change", "rerun_check_ids"],
+        "properties": {
+          "attempt": {"type": "integer", "minimum": 1, "maximum": 2},
+          "failed_gate": {"$ref": "#/$defs/nonempty_string"},
+          "mechanism": {"$ref": "#/$defs/nonempty_string"},
+          "change": {"$ref": "#/$defs/nonempty_string"},
+          "rerun_check_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"$ref": "#/$defs/stable_id"}
+          }
+        }
+      }
+    },
+    "remaining_risks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/nonempty_string"}
+    },
+    "approvals_consumed": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/nonempty_string"}
+    },
+    "side_effects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/nonempty_string"}
+    },
+    "gauntlet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evaluator_id", "evaluator_version", "adapter_id", "adapter_version", "calibration_set_id",
+        "calibration_set_version", "hard_gates", "weighted_score", "minimum_weighted_score",
+        "grounding_ratio", "provenance_complete", "protected_regressions", "evaluation_round",
+        "repair_attempts_used", "outcome", "learning_disposition", "learning_persisted"
+      ],
+      "properties": {
+        "evaluator_id": {"const": "teamstation.mco.gauntlet"},
+        "evaluator_version": {"const": "1.0.0"},
+        "adapter_id": {"const": "software_engineering"},
+        "adapter_version": {"const": "1.0.0"},
+        "calibration_set_id": {"const": "teamstation.gauntlet.contract-cases"},
+        "calibration_set_version": {"const": "1.0.0"},
+        "hard_gates": {
+          "type": "array",
+          "minItems": 7,
+          "items": {"$ref": "#/$defs/hard_gate_result"}
+        },
+        "weighted_score": {"type": "number", "minimum": 0, "maximum": 1},
+        "minimum_weighted_score": {"const": 0.85},
+        "grounding_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "provenance_complete": {"type": "boolean"},
+        "protected_regressions": {"type": "integer", "minimum": 0},
+        "evaluation_round": {"type": "integer", "minimum": 1, "maximum": 3},
+        "repair_attempts_used": {"type": "integer", "minimum": 0, "maximum": 2},
+        "outcome": {"enum": ["pass", "repair", "blocked"]},
+        "learning_disposition": {"enum": ["candidate", "not_promoted", "blocked"]},
+        "learning_persisted": {"type": "boolean"}
+      }
+    }
+  },
+  "$defs": {
+    "nonempty_string": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "\\S"
+    },
+    "stable_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "safe_relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\).+$"
+    },
+    "check_status": {
+      "enum": ["passed", "failed", "blocked", "not_applicable"]
+    },
+    "check_category": {
+      "enum": [
+        "targeted_test", "typecheck", "lint", "build", "route_smoke", "accessibility", "visual",
+        "responsive", "motion", "reduced_motion", "performance", "regression", "security_privacy"
+      ]
+    },
+    "rendered_route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["route_id", "path", "viewport_ids", "states", "artifact_ids", "live_interactions_observed"],
+      "properties": {
+        "route_id": {"$ref": "#/$defs/stable_id"},
+        "path": {"type": "string", "minLength": 1, "maxLength": 500, "pattern": "^/"},
+        "viewport_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/nonempty_string"}
+        },
+        "artifact_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        },
+        "live_interactions_observed": {"type": "boolean"}
+      }
+    },
+    "check_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "status", "command_or_method", "evidence_ids", "details"],
+      "properties": {
+        "id": {"$ref": "#/$defs/stable_id"},
+        "category": {"$ref": "#/$defs/check_category"},
+        "status": {"$ref": "#/$defs/check_status"},
+        "command_or_method": {"$ref": "#/$defs/nonempty_string"},
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        },
+        "details": {"$ref": "#/$defs/nonempty_string"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "locator", "source_system", "source_id", "sensitivity", "supports"],
+      "properties": {
+        "id": {"$ref": "#/$defs/stable_id"},
+        "kind": {"enum": ["command", "screenshot", "browser_observation", "metric", "source", "review"]},
+        "locator": {"$ref": "#/$defs/nonempty_string"},
+        "source_system": {"enum": ["repository", "browser", "test_runner", "performance_runner", "accessibility_runner", "human_review", "mcp"]},
+        "source_id": {"$ref": "#/$defs/nonempty_string"},
+        "sensitivity": {"enum": ["public", "internal", "confidential", "restricted"]},
+        "supports": {"$ref": "#/$defs/nonempty_string"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["measured", "budget", "unit", "status"],
+      "properties": {
+        "measured": {"type": "number", "minimum": 0},
+        "budget": {"type": "number", "minimum": 0},
+        "unit": {"enum": ["ms", "score", "kB"]},
+        "status": {"$ref": "#/$defs/check_status"}
+      }
+    },
+    "hard_gate_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "evidence_ids"],
+      "properties": {
+        "id": {
+          "enum": [
+            "requested_behavior", "existing_regressions", "build_and_types", "security_and_privacy",
+            "compatibility", "scope_integrity", "artifact_integrity"
+          ]
+        },
+        "status": {"enum": ["passed", "failed", "blocked"]},
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        }
+      }
+    },
+    "comparison_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "subject", "expected", "observed", "status", "evidence_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/stable_id"},
+        "subject": {"$ref": "#/$defs/nonempty_string"},
+        "expected": {"$ref": "#/$defs/nonempty_string"},
+        "observed": {"$ref": "#/$defs/nonempty_string"},
+        "status": {"enum": ["passed", "failed", "blocked"]},
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        }
+      }
+    }
+  }
+}

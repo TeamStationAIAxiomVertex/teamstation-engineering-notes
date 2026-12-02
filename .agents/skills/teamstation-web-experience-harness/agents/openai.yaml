@@ -1,0 +1,4 @@
+interface:
+  display_name: "TeamStation Web Experience Harness"
+  short_description: "Govern enterprise web UX, motion, and visual QA"
+  default_prompt: "Use $teamstation-web-experience-harness to inspect, plan, implement, and verify this TeamStation website UX, UI, or motion change."

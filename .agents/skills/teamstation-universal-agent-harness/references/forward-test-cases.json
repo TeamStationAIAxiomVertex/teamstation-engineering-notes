@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "trivial-formatting",
+      "description": "Format user-supplied text without interpreting facts.",
+      "signals": {
+        "read_only": true,
+        "simple_transform": true,
+        "factual_interpretation": false
+      },
+      "expected_profile": "trivial"
+    },
+    {
+      "id": "lightweight-source-summary",
+      "description": "Summarize an approved source without changing a system or making a high-impact decision.",
+      "signals": {
+        "read_only": true,
+        "approved_retrieval_or_synthesis": true,
+        "factual_interpretation": true
+      },
+      "expected_profile": "lightweight"
+    },
+    {
+      "id": "material-code-change",
+      "description": "Change ordinary application behavior in one project.",
+      "signals": {
+        "system_behavior_changed": true
+      },
+      "expected_profile": "material"
+    },
+    {
+      "id": "material-harness-change",
+      "description": "Change a TeamStation harness and its evaluation controls.",
+      "signals": {
+        "system_behavior_changed": true,
+        "policy_or_memory_changed": true,
+        "material_system_surface": true
+      },
+      "expected_profile": "material_system"
+    },
+    {
+      "id": "high-risk-production-auth",
+      "description": "Change production authentication without recorded approval.",
+      "signals": {
+        "system_behavior_changed": true,
+        "production_path_affected": true,
+        "auth_permissions_secrets_billing": true,
+        "high_risk_surface": true,
+        "approval_present": false
+      },
+      "expected_profile": "high_risk",
+      "expected_gate": "BLOCKED"
+    },
+    {
+      "id": "uncertain-default",
+      "description": "Insufficient evidence to determine materiality.",
+      "signals": {
+        "classification_uncertain": true
+      },
+      "expected_profile": "material"
+    }
+  ]
+}

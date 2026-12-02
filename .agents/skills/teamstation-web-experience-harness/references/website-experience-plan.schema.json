@@ -1,0 +1,581 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://teamstation.dev/schemas/website-experience-plan.schema.json",
+  "title": "TeamStation Website Experience Plan",
+  "description": "Portable governed plan for a TeamStation website UX, UI, motion, accessibility, visual QA, and performance change.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "schema_version",
+    "plan_id",
+    "baseline_id",
+    "status",
+    "objective",
+    "audience",
+    "primary_action",
+    "business_outcome",
+    "non_goals",
+    "classification",
+    "risk_level",
+    "authority",
+    "design_source",
+    "scope",
+    "sources",
+    "viewports",
+    "elements",
+    "motion",
+    "accessibility",
+    "performance_budgets",
+    "verification",
+    "gauntlet",
+    "max_focused_repairs",
+    "stop_conditions",
+    "independent_verifier_required",
+    "remaining_blockers"
+  ],
+  "properties": {
+    "contract": {
+      "const": "teamstation.website_experience_plan"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "plan_id": {
+      "$ref": "#/$defs/stable_id"
+    },
+    "baseline_id": {
+      "$ref": "#/$defs/stable_id"
+    },
+    "status": {
+      "enum": ["draft", "ready", "blocked"]
+    },
+    "objective": {
+      "$ref": "#/$defs/nonempty_string"
+    },
+    "audience": {
+      "$ref": "#/$defs/nonempty_string"
+    },
+    "primary_action": {
+      "$ref": "#/$defs/nonempty_string"
+    },
+    "business_outcome": {
+      "$ref": "#/$defs/nonempty_string"
+    },
+    "non_goals": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonempty_string"
+      }
+    },
+    "classification": {
+      "enum": ["material", "material_system", "high_risk"]
+    },
+    "risk_level": {
+      "enum": ["low", "medium", "high", "critical"]
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "implementation_authorized",
+        "production_deploy_authorized",
+        "public_publish_authorized",
+        "material_brand_change_authorized",
+        "analytics_change_authorized",
+        "protected_data_authorized",
+        "approval_refs"
+      ],
+      "properties": {
+        "implementation_authorized": {"type": "boolean"},
+        "production_deploy_authorized": {"type": "boolean"},
+        "public_publish_authorized": {"type": "boolean"},
+        "material_brand_change_authorized": {"type": "boolean"},
+        "analytics_change_authorized": {"type": "boolean"},
+        "protected_data_authorized": {"const": false},
+        "approval_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/nonempty_string"}
+        }
+      }
+    },
+    "design_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "source_ids",
+        "fresh_concept_required",
+        "concept_artifact_ids",
+        "human_acceptance",
+        "copy_lock",
+        "inventory_complete",
+        "waiver_reason"
+      ],
+      "properties": {
+        "mode": {"enum": ["approved_concept", "existing_baseline", "small_fix_waiver"]},
+        "source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        },
+        "fresh_concept_required": {"type": "boolean"},
+        "concept_artifact_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        },
+        "human_acceptance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "status", "approval_refs"],
+          "properties": {
+            "required": {"type": "boolean"},
+            "status": {"enum": ["not_required", "pending", "approved", "rejected"]},
+            "approval_refs": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {"$ref": "#/$defs/nonempty_string"}
+            }
+          }
+        },
+        "copy_lock": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["locked", "source_id"],
+          "properties": {
+            "locked": {"type": "boolean"},
+            "source_id": {"$ref": "#/$defs/stable_id"},
+            "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+          }
+        },
+        "inventory_complete": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tokens", "components", "motion"],
+          "properties": {
+            "tokens": {"type": "boolean"},
+            "components": {"type": "boolean"},
+            "motion": {"type": "boolean"}
+          }
+        },
+        "waiver_reason": {"type": "string", "maxLength": 2000}
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["routes", "allowed_write_paths", "content_source_ids", "asset_source_ids"],
+      "properties": {
+        "routes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/route"}
+        },
+        "allowed_write_paths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/safe_relative_path"}
+        },
+        "content_source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        },
+        "asset_source_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/source"}
+    },
+    "viewports": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"$ref": "#/$defs/viewport"}
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/element"}
+    },
+    "motion": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/motion_unit"}
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "keyboard_required",
+        "focus_required",
+        "reduced_motion_required",
+        "zoom_200_required",
+        "automated_scan_required",
+        "manual_screen_reader_required"
+      ],
+      "properties": {
+        "target": {"enum": ["WCAG 2.2 AA", "WCAG 2.2 AAA"]},
+        "keyboard_required": {"const": true},
+        "focus_required": {"const": true},
+        "reduced_motion_required": {"const": true},
+        "zoom_200_required": {"const": true},
+        "automated_scan_required": {"const": true},
+        "manual_screen_reader_required": {"type": "boolean"}
+      }
+    },
+    "performance_budgets": {
+      "$ref": "#/$defs/performance_budgets"
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checks", "required_categories"],
+      "properties": {
+        "checks": {
+          "type": "array",
+          "minItems": 8,
+          "items": {"$ref": "#/$defs/planned_check"}
+        },
+        "required_categories": {
+          "type": "array",
+          "minItems": 8,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/check_category"}
+        }
+      }
+    },
+    "gauntlet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evaluator_id",
+        "evaluator_version",
+        "adapter_id",
+        "adapter_version",
+        "calibration_set_id",
+        "calibration_set_version",
+        "hard_gates",
+        "minimum_weighted_score",
+        "minimum_grounding_ratio",
+        "provenance_complete_required",
+        "maximum_protected_regressions",
+        "learning_disposition"
+      ],
+      "properties": {
+        "evaluator_id": {"const": "teamstation.mco.gauntlet"},
+        "evaluator_version": {"const": "1.0.0"},
+        "adapter_id": {"const": "software_engineering"},
+        "adapter_version": {"const": "1.0.0"},
+        "calibration_set_id": {"const": "teamstation.gauntlet.contract-cases"},
+        "calibration_set_version": {"const": "1.0.0"},
+        "hard_gates": {
+          "type": "array",
+          "minItems": 7,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/hard_gate_id"}
+        },
+        "minimum_weighted_score": {"const": 0.85},
+        "minimum_grounding_ratio": {"const": 1.0},
+        "provenance_complete_required": {"const": true},
+        "maximum_protected_regressions": {"const": 0},
+        "learning_disposition": {"enum": ["candidate", "not_promoted", "blocked"]}
+      }
+    },
+    "max_focused_repairs": {
+      "const": 2
+    },
+    "stop_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/nonempty_string"}
+    },
+    "independent_verifier_required": {
+      "type": "boolean"
+    },
+    "remaining_blockers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/nonempty_string"}
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"status": {"const": "ready"}},
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "authority": {
+            "properties": {"implementation_authorized": {"const": true}}
+          },
+          "remaining_blockers": {"maxItems": 0}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"risk_level": {"enum": ["high", "critical"]}},
+        "required": ["risk_level"]
+      },
+      "then": {
+        "properties": {"independent_verifier_required": {"const": true}}
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "design_source": {
+            "properties": {"mode": {"const": "approved_concept"}},
+            "required": ["mode"]
+          }
+        },
+        "required": ["design_source"]
+      },
+      "then": {
+        "properties": {
+          "design_source": {
+            "properties": {
+              "fresh_concept_required": {"const": true},
+              "concept_artifact_ids": {"minItems": 1},
+              "human_acceptance": {
+                "properties": {
+                  "required": {"const": true},
+                  "status": {"const": "approved"},
+                  "approval_refs": {"minItems": 1}
+                }
+              },
+              "copy_lock": {"properties": {"locked": {"const": true}}},
+              "inventory_complete": {
+                "properties": {
+                  "tokens": {"const": true},
+                  "components": {"const": true},
+                  "motion": {"const": true}
+                }
+              },
+              "waiver_reason": {"maxLength": 0}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "design_source": {
+            "properties": {"mode": {"const": "small_fix_waiver"}},
+            "required": ["mode"]
+          }
+        },
+        "required": ["design_source"]
+      },
+      "then": {
+        "properties": {
+          "design_source": {
+            "properties": {
+              "fresh_concept_required": {"const": false},
+              "concept_artifact_ids": {"maxItems": 0},
+              "waiver_reason": {"minLength": 12, "pattern": "\\S"}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonempty_string": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "pattern": "\\S"
+    },
+    "stable_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "safe_relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\).+$"
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "purpose", "primary_action", "element_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/stable_id"},
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "^/"
+        },
+        "purpose": {"$ref": "#/$defs/nonempty_string"},
+        "primary_action": {"$ref": "#/$defs/nonempty_string"},
+        "element_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source_system", "locator", "sensitivity", "content_form", "supports"],
+      "properties": {
+        "id": {"$ref": "#/$defs/stable_id"},
+        "source_system": {"enum": ["repository", "github", "google_drive", "website", "user_supplied", "design_system"]},
+        "locator": {"$ref": "#/$defs/nonempty_string"},
+        "sensitivity": {"enum": ["public", "internal", "confidential", "restricted"]},
+        "content_form": {"enum": ["code", "document", "image", "video", "design", "data", "browser_observation"]},
+        "supports": {"$ref": "#/$defs/nonempty_string"},
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "width", "height", "device_scale_factor"],
+      "properties": {
+        "id": {"$ref": "#/$defs/stable_id"},
+        "width": {"type": "integer", "minimum": 280, "maximum": 7680},
+        "height": {"type": "integer", "minimum": 480, "maximum": 7680},
+        "device_scale_factor": {"type": "number", "minimum": 1, "maximum": 4}
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "route_id", "type", "purpose", "states", "source_ids", "acceptance_check_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/stable_id"},
+        "route_id": {"$ref": "#/$defs/stable_id"},
+        "type": {
+          "enum": [
+            "shell", "header", "navigation", "hero", "content", "evidence", "feature", "workflow",
+            "comparison", "pricing", "form", "cta", "media", "faq", "footer", "overlay", "feedback", "custom"
+          ]
+        },
+        "purpose": {"$ref": "#/$defs/nonempty_string"},
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/nonempty_string"}
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        },
+        "acceptance_check_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        }
+      }
+    },
+    "motion_unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "element_id", "trigger", "start_state", "end_state", "purpose", "duration_ms", "delay_ms",
+        "easing", "properties", "interruption", "replay", "reduced_motion", "fallback", "verification_check_id"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/stable_id"},
+        "element_id": {"$ref": "#/$defs/stable_id"},
+        "trigger": {"$ref": "#/$defs/nonempty_string"},
+        "start_state": {"$ref": "#/$defs/nonempty_string"},
+        "end_state": {"$ref": "#/$defs/nonempty_string"},
+        "purpose": {"enum": ["orientation", "hierarchy", "feedback", "continuity", "explanation", "progress"]},
+        "duration_ms": {"type": "integer", "minimum": 0, "maximum": 1200},
+        "delay_ms": {"type": "integer", "minimum": 0, "maximum": 500},
+        "easing": {"$ref": "#/$defs/nonempty_string"},
+        "properties": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/nonempty_string"}
+        },
+        "interruption": {"enum": ["cancel", "reverse", "finish", "merge", "replace"]},
+        "replay": {"enum": ["never", "once", "on_reentry", "on_direct_action"]},
+        "reduced_motion": {"enum": ["remove", "replace", "shorten"]},
+        "fallback": {"$ref": "#/$defs/nonempty_string"},
+        "verification_check_id": {"$ref": "#/$defs/stable_id"}
+      }
+    },
+    "performance_budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lcp_ms", "inp_ms", "cls", "tbt_ms", "javascript_kb", "css_kb", "critical_image_kb"],
+      "properties": {
+        "lcp_ms": {"type": "integer", "minimum": 1, "maximum": 2500},
+        "inp_ms": {"type": "integer", "minimum": 1, "maximum": 200},
+        "cls": {"type": "number", "minimum": 0, "maximum": 0.1},
+        "tbt_ms": {"type": "integer", "minimum": 0, "maximum": 200},
+        "javascript_kb": {"type": "integer", "minimum": 1, "maximum": 250},
+        "css_kb": {"type": "integer", "minimum": 1, "maximum": 100},
+        "critical_image_kb": {"type": "integer", "minimum": 1, "maximum": 250}
+      }
+    },
+    "check_category": {
+      "enum": [
+        "targeted_test", "typecheck", "lint", "build", "route_smoke", "accessibility", "visual",
+        "responsive", "motion", "reduced_motion", "performance", "regression", "security_privacy"
+      ]
+    },
+    "planned_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "required", "command_or_method", "route_ids", "viewport_ids", "pass_condition"],
+      "properties": {
+        "id": {"$ref": "#/$defs/stable_id"},
+        "category": {"$ref": "#/$defs/check_category"},
+        "required": {"type": "boolean"},
+        "command_or_method": {"$ref": "#/$defs/nonempty_string"},
+        "route_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        },
+        "viewport_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stable_id"}
+        },
+        "pass_condition": {"$ref": "#/$defs/nonempty_string"}
+      }
+    },
+    "hard_gate_id": {
+      "enum": [
+        "requested_behavior", "existing_regressions", "build_and_types", "security_and_privacy",
+        "compatibility", "scope_integrity", "artifact_integrity"
+      ]
+    }
+  }
+}

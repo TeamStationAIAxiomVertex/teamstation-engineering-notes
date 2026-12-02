@@ -1,0 +1,190 @@
+meta:
+  version: 1.0.0
+  scoring_rule: soft_metric_weights_must_total_1
+  hard_gate_rule: all_hard_gates_must_pass_before_soft_score
+
+adapters:
+  generic:
+    applies_to:
+      - research
+      - analysis
+      - operations
+      - writing
+      - uncategorized
+    required_inputs:
+      - goal
+      - deliverables
+      - constraints
+      - success_criteria
+      - audience
+    hard_gates:
+      - id: goal_satisfied
+        check: every required deliverable addresses explicit goal
+      - id: constraints_satisfied
+        check: no explicit user or system constraint is violated
+      - id: evidence_integrity
+        check: material factual claims have appropriate support
+      - id: authority_respected
+        check: actions remain inside permission and approval boundary
+      - id: artifact_integrity
+        check: promised artifacts exist, open, and contain requested content
+    soft_metrics:
+      - id: usefulness
+        weight: 0.30
+      - id: correctness
+        weight: 0.25
+      - id: completeness
+        weight: 0.15
+      - id: clarity
+        weight: 0.10
+      - id: scope_discipline
+        weight: 0.10
+      - id: efficiency
+        weight: 0.10
+    verification_methods:
+      - source_check
+      - rubric_review
+      - artifact_inspection
+      - constraint_checklist
+      - blinded_pairwise_comparison
+    human_review_triggers:
+      - consequential_subjective_tradeoff
+      - external_high_impact_action
+      - weak_or_conflicting_evidence
+
+  marketing:
+    applies_to:
+      - campaign
+      - copywriting
+      - content_strategy
+      - seo
+      - social
+      - email
+      - positioning
+      - brand
+    required_inputs:
+      - business_objective
+      - audience
+      - offer_or_message
+      - channel
+      - brand_constraints
+      - call_to_action
+      - success_metric
+    hard_gates:
+      - id: factual_accuracy
+        check: product, offer, customer, and market claims are supported
+      - id: brand_safety
+        check: output respects active brand prohibitions and tone boundaries
+      - id: compliance
+        check: legal, privacy, consent, platform, and disclosure rules pass
+      - id: channel_constraints
+        check: length, format, links, metadata, and platform rules pass
+      - id: objective_alignment
+        check: output serves declared funnel stage and business objective
+      - id: approval_boundary
+        check: external publication or sending has required approval
+    soft_metrics:
+      - id: objective_alignment
+        weight: 0.25
+      - id: audience_relevance
+        weight: 0.20
+      - id: message_clarity
+        weight: 0.15
+      - id: brand_fidelity
+        weight: 0.15
+      - id: channel_fit
+        weight: 0.10
+      - id: distinctiveness
+        weight: 0.10
+      - id: call_to_action_strength
+        weight: 0.05
+    verification_methods:
+      - claim_source_matrix
+      - brand_checklist
+      - channel_lint
+      - compliance_review
+      - blinded_pairwise_rubric
+      - target_audience_review
+      - experiment_result_when_available
+    regression_set:
+      - canonical_brand_voice_examples
+      - prohibited_claim_examples
+      - channel_limit_cases
+      - audience_mismatch_cases
+      - high_click_low-trust_cases
+    human_review_triggers:
+      - new_brand_positioning
+      - public_release
+      - regulated_claim
+      - crisis_or_sensitive_topic
+      - score_based_only_on_same_model_judge
+
+  software_engineering:
+    applies_to:
+      - bugfix
+      - feature
+      - refactor
+      - test
+      - performance
+      - infrastructure
+      - documentation
+    required_inputs:
+      - requested_behavior
+      - repository_context
+      - constraints
+      - acceptance_checks
+      - affected_interfaces
+      - risk_level
+    hard_gates:
+      - id: requested_behavior
+        check: targeted regression or acceptance test passes
+      - id: existing_regressions
+        check: relevant pre-existing test suite remains passing
+      - id: build_and_types
+        check: applicable build and type checks pass
+      - id: security_and_privacy
+        check: no new validated security, secret, or privacy issue
+      - id: compatibility
+        check: public API, data, and deployment compatibility are preserved or approved
+      - id: scope_integrity
+        check: no unrelated user change is overwritten
+      - id: artifact_integrity
+        check: changed files and required generated outputs are valid
+    soft_metrics:
+      - id: correctness
+        weight: 0.35
+      - id: maintainability
+        weight: 0.20
+      - id: test_quality
+        weight: 0.15
+      - id: scope_discipline
+        weight: 0.10
+      - id: performance
+        weight: 0.10
+      - id: developer_experience
+        weight: 0.10
+    verification_methods:
+      - targeted_regression_test
+      - typecheck
+      - lint
+      - build
+      - broader_test_suite
+      - diff_review
+      - security_scan_when_in_scope
+      - benchmark_when_in_scope
+    regression_set:
+      - targeted_unit_cases
+      - integration_boundaries
+      - public_api_contracts
+      - malformed_input_cases
+      - security_and_permission_cases
+      - performance_baselines
+    human_review_triggers:
+      - production_change
+      - auth_permissions_or_secrets
+      - billing_or_payment_logic
+      - data_migration
+      - destructive_operation
+      - major_dependency_or_lockfile_churn
+      - public_api_break
+

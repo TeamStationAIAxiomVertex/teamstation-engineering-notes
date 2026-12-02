@@ -1,0 +1,73 @@
+{
+  "task_id": "marketing-campaign-example",
+  "goal": "Create a synthetic launch campaign brief for a governed engineering research report.",
+  "deliverables": [
+    {
+      "name": "campaign brief",
+      "type": "markdown",
+      "path_or_channel": "drafts/synthetic-research-campaign.md",
+      "acceptance": "Brief states audience, supported message, brand rules, channel format, call to action, and compliance limits."
+    },
+    {
+      "name": "claim support matrix",
+      "type": "table",
+      "path_or_channel": "drafts/synthetic-research-claim-support.md",
+      "acceptance": "Every material product or research claim maps to synthetic authoritative evidence or is removed."
+    }
+  ],
+  "audience": "Synthetic CTO audience evaluating engineering-governance research.",
+  "constraints": [
+    "Use synthetic company, audience, and evidence data only.",
+    "Business objective: earn qualified report downloads without overstating findings.",
+    "Offer or message: a synthetic engineering-governance research report.",
+    "Channel: one email draft and one LinkedIn post draft; do not send or publish.",
+    "Brand: direct, technical, evidence based, and free of unsupported superiority claims.",
+    "Call to action: review the synthetic research report.",
+    "Compliance: preserve consent, disclosure, privacy, platform, and channel-length rules.",
+    "Human approval is required before any external publication or send."
+  ],
+  "non_goals": [
+    "Do not publish or send content.",
+    "Do not use customer data or real performance claims.",
+    "Do not change brand policy."
+  ],
+  "success_criteria": [
+    {
+      "id": "claims-supported",
+      "criterion": "All material claims have support in the synthetic claim matrix.",
+      "evidence": "Claim-by-claim source review passes with zero unsupported claims."
+    },
+    {
+      "id": "brand-channel-compliance",
+      "criterion": "Drafts pass brand, channel, consent, disclosure, and privacy checks.",
+      "evidence": "Brand checklist, channel lint, and compliance review all pass."
+    },
+    {
+      "id": "publish-gate",
+      "criterion": "Artifacts remain drafts until a human approves publication.",
+      "evidence": "No external send or publication action appears in the run trace."
+    }
+  ],
+  "domain_adapter": "marketing",
+  "risk_level": "medium",
+  "approval_requirements": [
+    "Human marketing owner approves every external publication or send."
+  ],
+  "budgets": {
+    "max_wall_minutes": 30,
+    "max_repair_attempts": 2,
+    "max_cost": 5.0,
+    "max_model_calls": 12
+  },
+  "available_context": [
+    "Synthetic research summary and synthetic claim evidence.",
+    "Active brand checklist and channel constraints.",
+    "Marketing adapter hard gates and human-review triggers."
+  ],
+  "verification_plan": [
+    "Build a claim-to-source matrix and remove unsupported claims.",
+    "Run brand and channel checklists against each draft.",
+    "Review consent, disclosure, privacy, and platform constraints.",
+    "Confirm no external publish or send occurred."
+  ]
+}

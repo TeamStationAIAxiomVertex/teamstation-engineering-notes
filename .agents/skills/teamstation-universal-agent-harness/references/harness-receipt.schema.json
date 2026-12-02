@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://teamstation.dev/schemas/universal-harness-receipt.schema.json",
+  "title": "TeamStation Universal Harness Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_version",
+    "harness_id",
+    "harness_version",
+    "baseline_id",
+    "state",
+    "objective",
+    "authority",
+    "assumptions",
+    "sources",
+    "changes",
+    "checks",
+    "failures",
+    "repairs",
+    "remaining_risk",
+    "terminal_status",
+    "next_state"
+  ],
+  "properties": {
+    "receipt_version": {"type": "string", "enum": ["1.0.0"]},
+    "harness_id": {"type": "string", "enum": ["teamstation.agent_core.universal_harness"]},
+    "harness_version": {"type": "string", "enum": ["1.1.0", "1.2.0", "1.3.0", "1.4.0"]},
+    "baseline_id": {"type": "string", "minLength": 1},
+    "state": {
+      "type": "string",
+      "enum": [
+        "CREATED",
+        "INTENT_VALIDATING",
+        "INTENT_LOCKED",
+        "CONTEXT_RESOLVING",
+        "CONTEXT_LOCKED",
+        "EXECUTION_ANALYZING",
+        "VERIFYING",
+        "COMPLETE",
+        "PARTIAL",
+        "BLOCKED",
+        "FAILED"
+      ]
+    },
+    "objective": {"type": "string"},
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed", "forbidden", "approvals", "higher_order_controls_preserved"],
+      "properties": {
+        "allowed": {"type": "array", "items": {"type": "string"}},
+        "forbidden": {"type": "array", "items": {"type": "string"}},
+        "approvals": {"type": "array", "items": {"type": "string"}},
+        "higher_order_controls_preserved": {"type": "boolean"}
+      }
+    },
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "locator", "revision", "sha256", "sensitivity", "load_status"],
+        "properties": {
+          "source_id": {"type": "string", "minLength": 1},
+          "locator": {"type": "string", "minLength": 1},
+          "revision": {"type": ["string", "null"]},
+          "sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+          "sensitivity": {"type": "string", "enum": ["public", "internal", "restricted"]},
+          "load_status": {"type": "string", "enum": ["loaded", "missing", "stale", "truncated", "unapproved"]}
+        }
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target", "action", "evidence_ids"],
+        "properties": {
+          "target": {"type": "string", "minLength": 1},
+          "action": {"type": "string", "minLength": 1},
+          "evidence_ids": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "evidence_ids"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"type": "string", "enum": ["passed", "failed", "not_run"]},
+          "evidence_ids": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "detail", "evidence_ids"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1},
+          "detail": {"type": "string", "minLength": 1},
+          "evidence_ids": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "repairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["baseline_id", "hypothesis_id", "attempt", "failure", "change", "checks"],
+        "properties": {
+          "baseline_id": {"type": "string", "minLength": 1},
+          "hypothesis_id": {"type": "string", "minLength": 1},
+          "attempt": {"type": "integer", "minimum": 1, "maximum": 2},
+          "failure": {"type": "string", "minLength": 1},
+          "change": {"type": "string", "minLength": 1},
+          "checks": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "remaining_risk": {"type": "array", "items": {"type": "string"}},
+    "terminal_status": {"type": ["string", "null"], "enum": ["COMPLETE", "PARTIAL", "BLOCKED", "FAILED", null]},
+    "next_state": {"type": ["string", "null"]}
+  }
+}

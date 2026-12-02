@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mco.local/schemas/run.schema.json",
+  "title": "MCO Run Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "task_id",
+    "harness_version",
+    "started_at",
+    "ended_at",
+    "status",
+    "context_refs",
+    "artifact_refs",
+    "trace_ref",
+    "evaluation",
+    "resource_usage"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 3 },
+    "task_id": { "type": "string", "minLength": 3 },
+    "harness_version": { "type": "string", "minLength": 1 },
+    "model_identity": { "type": ["string", "null"] },
+    "started_at": { "type": "string", "format": "date-time" },
+    "ended_at": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["verified", "inferred", "unverified", "blocked", "failed"] },
+    "context_refs": { "type": "array", "items": { "type": "string" } },
+    "artifact_refs": { "type": "array", "items": { "type": "string" } },
+    "trace_ref": { "type": "string", "minLength": 1 },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hard_gates", "soft_metrics", "aggregate_score", "evaluator_limitations"],
+      "properties": {
+        "hard_gates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "passed", "evidence_refs"],
+            "properties": {
+              "id": { "type": "string" },
+              "passed": { "type": "boolean" },
+              "evidence_refs": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "soft_metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "score", "weight", "confidence"],
+            "properties": {
+              "id": { "type": "string" },
+              "score": { "type": "number", "minimum": 0, "maximum": 1 },
+              "weight": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+              "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        },
+        "aggregate_score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "evaluator_limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "resource_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wall_seconds", "model_calls", "tool_calls", "repair_attempts"],
+      "properties": {
+        "wall_seconds": { "type": "number", "minimum": 0 },
+        "model_calls": { "type": "integer", "minimum": 0 },
+        "tool_calls": { "type": "integer", "minimum": 0 },
+        "repair_attempts": { "type": "integer", "minimum": 0 },
+        "estimated_cost": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "failure_analysis": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["terminal_result", "causal_behavior", "harness_mechanism"],
+      "properties": {
+        "terminal_result": { "type": "string" },
+        "causal_behavior": { "type": "string" },
+        "harness_mechanism": { "type": "string" }
+      }
+    }
+  }
+}

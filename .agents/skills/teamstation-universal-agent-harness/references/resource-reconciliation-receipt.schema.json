@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://teamstation.dev/schemas/resource-reconciliation-receipt.schema.json",
+  "title": "TeamStation Resource Reconciliation Structural Receipt",
+  "description": "Metadata-only, caller-authored structural receipt for Resource Governance Runtime v2. It cannot prove host teardown, memory release, or host attestation.",
+  "$comment": "additionalProperties=false excludes raw URL, title, query, page, form, credential, token, cookie, browsing-history, and protected-content fields. A caller-authored host receipt or digest is never authoritative. Numeric values may be UNKNOWN and must not be guessed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "schema_version",
+    "receipt_authority",
+    "policy_id",
+    "policy_version",
+    "runtime_enforced",
+    "task_id",
+    "machine_profile",
+    "pressure_signals",
+    "resource_counts",
+    "structural_gate",
+    "task_status",
+    "user_owned_resources_touched",
+    "platform_processes_force_quit",
+    "host_receipt_digest",
+    "external_action_authority",
+    "runtime_cleanup_verified",
+    "host_attestation_authoritative"
+  ],
+  "properties": {
+    "contract": {
+      "const": "teamstation.resource_reconciliation_receipt"
+    },
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "receipt_authority": {
+      "const": "caller_structural_only"
+    },
+    "policy_id": {
+      "const": "teamstation.agent_core.resource_governance_runtime"
+    },
+    "policy_version": {
+      "const": "2.0.0"
+    },
+    "runtime_enforced": {
+      "const": false
+    },
+    "task_id": {
+      "$ref": "#/$defs/opaque_id"
+    },
+    "machine_profile": {
+      "const": "MAC_36_GB"
+    },
+    "pressure_signals": {
+      "$ref": "#/$defs/pressure_signals"
+    },
+    "resource_counts": {
+      "$ref": "#/$defs/resource_counts"
+    },
+    "structural_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "reason_codes", "runtime_resource_gate"],
+      "properties": {
+        "result": {
+          "enum": ["STRUCTURAL_PASS", "STRUCTURAL_FAIL", "BLOCKED", "NOT_APPLICABLE"]
+        },
+        "reason_codes": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/reason_code"
+          }
+        },
+        "runtime_resource_gate": {
+          "const": "UNVERIFIED"
+        }
+      }
+    },
+    "task_status": {
+      "enum": ["COMPLETE", "PARTIAL", "BLOCKED", "FAILED"]
+    },
+    "user_owned_resources_touched": {
+      "const": 0
+    },
+    "platform_processes_force_quit": {
+      "const": 0
+    },
+    "host_receipt_digest": {
+      "type": ["string", "null"],
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "external_action_authority": {
+      "const": false
+    },
+    "runtime_cleanup_verified": {
+      "const": false
+    },
+    "host_attestation_authoritative": {
+      "const": false
+    }
+  },
+  "$defs": {
+    "opaque_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "reason_code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "unknown_or_nonnegative_number": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1048576
+        },
+        {
+          "const": "UNKNOWN"
+        }
+      ]
+    },
+    "pressure_state": {
+      "enum": ["NORMAL", "WATCH", "RESTRICTED", "CRITICAL", "RECOVERY", "UNKNOWN"]
+    },
+    "pressure_signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pressure_state_start",
+        "pressure_state_maximum",
+        "pressure_state_end",
+        "memory_metric_type",
+        "system_pressure",
+        "host_memory_before_gib",
+        "host_memory_after_gib",
+        "backend_memory_before_gib",
+        "backend_memory_after_gib",
+        "swap_before_gib",
+        "swap_after_gib",
+        "swap_trend_gib_per_10_minutes",
+        "telemetry_status"
+      ],
+      "properties": {
+        "pressure_state_start": {
+          "$ref": "#/$defs/pressure_state"
+        },
+        "pressure_state_maximum": {
+          "$ref": "#/$defs/pressure_state"
+        },
+        "pressure_state_end": {
+          "$ref": "#/$defs/pressure_state"
+        },
+        "memory_metric_type": {
+          "enum": ["PHYSICAL_FOOTPRINT", "RSS_PROXY", "UNKNOWN"]
+        },
+        "system_pressure": {
+          "enum": ["GREEN", "YELLOW", "RED", "UNKNOWN"]
+        },
+        "host_memory_before_gib": {
+          "$ref": "#/$defs/unknown_or_nonnegative_number"
+        },
+        "host_memory_after_gib": {
+          "$ref": "#/$defs/unknown_or_nonnegative_number"
+        },
+        "backend_memory_before_gib": {
+          "$ref": "#/$defs/unknown_or_nonnegative_number"
+        },
+        "backend_memory_after_gib": {
+          "$ref": "#/$defs/unknown_or_nonnegative_number"
+        },
+        "swap_before_gib": {
+          "$ref": "#/$defs/unknown_or_nonnegative_number"
+        },
+        "swap_after_gib": {
+          "$ref": "#/$defs/unknown_or_nonnegative_number"
+        },
+        "swap_trend_gib_per_10_minutes": {
+          "$ref": "#/$defs/unknown_or_nonnegative_number"
+        },
+        "telemetry_status": {
+          "enum": ["AVAILABLE", "PARTIAL", "UNKNOWN"]
+        }
+      }
+    },
+    "bounded_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "resource_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resources_created",
+        "resources_reused",
+        "resources_closed",
+        "agent_runtimes_dispatched",
+        "agent_runtimes_terminated",
+        "sidecar_tabs_created",
+        "sidecar_tabs_closed",
+        "browser_contexts_created",
+        "browser_contexts_closed",
+        "computer_use_sessions_started",
+        "computer_use_sessions_stopped",
+        "process_groups_started",
+        "process_groups_stopped",
+        "preview_leases_started",
+        "preview_leases_stopped",
+        "mcp_leases_acquired",
+        "mcp_leases_released",
+        "active_exception_leases",
+        "unleased_agent_owned_remaining",
+        "cleanup_failures",
+        "unknown_ownership_resources"
+      ],
+      "properties": {
+        "resources_created": {"$ref": "#/$defs/bounded_count"},
+        "resources_reused": {"$ref": "#/$defs/bounded_count"},
+        "resources_closed": {"$ref": "#/$defs/bounded_count"},
+        "agent_runtimes_dispatched": {"$ref": "#/$defs/bounded_count"},
+        "agent_runtimes_terminated": {"$ref": "#/$defs/bounded_count"},
+        "sidecar_tabs_created": {"$ref": "#/$defs/bounded_count"},
+        "sidecar_tabs_closed": {"$ref": "#/$defs/bounded_count"},
+        "browser_contexts_created": {"$ref": "#/$defs/bounded_count"},
+        "browser_contexts_closed": {"$ref": "#/$defs/bounded_count"},
+        "computer_use_sessions_started": {"$ref": "#/$defs/bounded_count"},
+        "computer_use_sessions_stopped": {"$ref": "#/$defs/bounded_count"},
+        "process_groups_started": {"$ref": "#/$defs/bounded_count"},
+        "process_groups_stopped": {"$ref": "#/$defs/bounded_count"},
+        "preview_leases_started": {"$ref": "#/$defs/bounded_count"},
+        "preview_leases_stopped": {"$ref": "#/$defs/bounded_count"},
+        "mcp_leases_acquired": {"$ref": "#/$defs/bounded_count"},
+        "mcp_leases_released": {"$ref": "#/$defs/bounded_count"},
+        "active_exception_leases": {"$ref": "#/$defs/bounded_count"},
+        "unleased_agent_owned_remaining": {"$ref": "#/$defs/bounded_count"},
+        "cleanup_failures": {"$ref": "#/$defs/bounded_count"},
+        "unknown_ownership_resources": {"$ref": "#/$defs/bounded_count"}
+      }
+    }
+  }
+}
